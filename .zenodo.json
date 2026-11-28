@@ -1,0 +1,20 @@
+{
+  "title": "MediAgent: a multi-hospital information system with clinician-reviewed language-model triage, with experiments and results on public data",
+  "upload_type": "software",
+  "description": "Source code, experiment scripts, prompts, raw model outputs and result files for the study 'Where does safety come from? A multi-hospital information system with clinician-reviewed artificial intelligence triage, evaluated on public data'. Research prototype; not for clinical use.",
+  "creators": [
+    {"name": "Agarwal, Ananya", "affiliation": "Pranveer Singh Institute of Technology, Kanpur, India"},
+    {"name": "Singh, Anandi", "affiliation": "Pranveer Singh Institute of Technology, Kanpur, India"},
+    {"name": "Rawat, Anand", "affiliation": "Pranveer Singh Institute of Technology, Kanpur, India"}
+  ],
+  "license": "MIT",
+  "keywords": [
+    "hospital information systems",
+    "clinical decision support",
+    "large language models",
+    "emergency triage",
+    "concurrency control",
+    "multi-tenancy",
+    "reproducibility"
+  ]
+}

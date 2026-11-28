@@ -1,5 +1,7 @@
 # MediAgent
 
+[![DOI](https://zenodo.org/badge/github/1475707124.svg)](https://doi.org/10.5281/zenodo.24630947)
+
 MediAgent is a multi-hospital (multi-tenant) hospital information system with a clinician-gated large language model (LLM) pipeline for clinical documents. This repository holds the system, every experiment and the raw result files for the study *"Where does safety come from? An empirical evaluation of a multi-tenant hospital information system with clinician-gated LLM triage on public data"*.
 
 Every number reported in the study is generated from the files in `results/` by `experiments/e13_macros.py`; no result is typed by hand.
@@ -61,6 +63,14 @@ python e12_system_summary.py && python e15_figures.py && python e13_macros.py
 ```
 
 Each step keeps its result files and resumes if interrupted. `e15_figures.py` draws the figures into `results/figures/`, and `e13_macros.py` writes every reported number as a LaTeX macro to `paper/results_macros.tex` (the manuscript sources themselves are not part of this repository).
+
+## Citation
+
+If you use this code or its results, please cite the archived release:
+
+Agarwal, A., Singh, A. and Rawat, A. (2026) *MediAgent v1.0.0* [software], Zenodo, https://doi.org/10.5281/zenodo.24630948
+
+The concept DOI https://doi.org/10.5281/zenodo.24630947 always resolves to the latest release.
 
 ## Licence
 
