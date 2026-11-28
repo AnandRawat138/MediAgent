@@ -30,6 +30,11 @@ Only public, de-identified data are used.
 
 ## Setup
 
+```bash
+git clone https://github.com/AnandRawat138/MediAgent.git
+cd MediAgent
+```
+
 Tested on Windows 11 with Python 3.12, Node 20, Redis 5, k6, Tesseract 5.5 and Ollama 0.40 (NVIDIA RTX 3060, 6 GB).
 
 ```bash
