@@ -698,11 +698,11 @@
 
 % AUTHOR INPUT REQUIRED: e-mail addresses of the non-corresponding authors, ORCID iDs,
 % full organisation name for "PSIT" and the full postal address.
-\author[1]{\fnm{Ananya} \sur{Agarwal}}
-\author[1]{\fnm{Anandi} \sur{Singh}}
+\author[1]{\fnm{Ananya} \sur{Agarwal}}\email{ananya27.agr@gmail.com}
+\author[1]{\fnm{Anandi} \sur{Singh}}\email{anandisingh0001@gmail.com}
 \author*[1]{\fnm{Anand} \sur{Rawat}}\email{anandrawat\_yzack@ieee.org}
 \author[1]{\fnm{Brijesh Kumar} \sur{Chaurasia}}
-\affil*[1]{\orgdiv{Department of Computer Science and Engineering}, \orgname{PSIT}, \orgaddress{\city{Kanpur}, \country{India}}}
+\affil*[1]{\orgdiv{Department of Computer Science and Engineering}, \orgname{Pranveer Singh Institute of Technology}, \orgaddress{\city{Kanpur}, \country{India}}}
 
 \abstract{\textbf{Purpose:} \AbsPurpose{} \textbf{Methods:} \AbsMethods{} \textbf{Results:} \AbsResults{} \textbf{Conclusions:} \AbsConclusions}
 
@@ -760,7 +760,7 @@ Reviews of clinical LLMs report promising applications alongside bias, unsupport
 \paragraph{Closest published evaluations.}
 Table~\ref{tab:related} compares the five evaluations closest to ours. In emergency triage, Masanneck et al.\ compared several hosted and open LLMs with professional raters on 124 vignettes built from real cases under the Manchester Triage System; GPT-4-based ChatGPT reached a quadratic-weighted $\kappa$ of about 0.67, similar to untrained doctors, the models tended to over-triage, and none matched professionally trained raters \cite{masanneck2024triage}. Williams et al.\ asked GPT-4 which of two patients was more acute in 10,000 pairs drawn from 251,401 visits and found it correct in 89\% of pairs \cite{williams2024acuity}. Lee et al.\ classified KTAS~3--5 patients from recorded triage conversations and reported a best accuracy of 73.8\% \cite{lee2025ktasllm}. In radiology, Mukherjee et al.\ showed that a locally run open model (Vicuna-13B) could label chest radiograph reports with moderate to substantial agreement with established labelers \cite{mukherjee2023vicuna}, and Nowak et al.\ found open-weight models competitive with GPT-4o in extracting chest radiograph findings \cite{nowak2025openweights}, which supports running the model on site. All five evaluate a model offline. None places it inside a system with authorisation, review and state, and none reports what the surrounding system must guarantee for the model's output to be used safely. Our clinical result is consistent with theirs where they overlap: our LLM also over-triaged more often than the nurses and stayed well below them.
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \caption{Closest published evaluations compared with this work}\label{tab:related}
 \footnotesize
 \begin{tabular*}{\textwidth}{@{\extracolsep\fill}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
@@ -796,7 +796,7 @@ Each strand supplies a necessary mechanism, but evidence is usually confined to 
 
 MediAgent serves patients, doctors, hospital staff and administrators of several hospitals on shared infrastructure. Its scope covers authentication, hospital and staff administration, clinical-document upload and analysis, clinician review, prescriptions, appointments, bed reservation, medicine sourcing, insurance claims and real-time notification. Six objectives guide the design. Modules expose capabilities without depending on one another's internals (DO1, modularity) and interact only through service or event contracts (DO2, controlled coupling). Identity, role and tenant context travel with every request (DO3). Operations on shared state preserve their invariants under concurrency (DO4). A failure in a non-critical consumer cannot undo a committed operation, and temporary states return to a valid state (DO5). Every property is measured rather than assumed (DO6). Model output is advisory and enters the record only through a clinician's decision (DO7). Table~\ref{tab:trace} links research questions, mechanisms and evaluation.
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \caption{Research questions, mechanisms and evaluation}\label{tab:trace}
 \begin{tabular*}{\textwidth}{@{\extracolsep\fill}p{0.06\textwidth}p{0.42\textwidth}p{0.42\textwidth}@{}}
 \toprule
@@ -819,7 +819,7 @@ RQ5 & Four independent server processes & k6 closed-loop load at 100, 500 and 1,
 
 Figure~\ref{fig:architecture} shows the architecture. Role-specific clients call one API. Each request is authenticated, its role and tenant are resolved, and only then does it reach a functional module. Five modules are discovered and mounted at start-up by a registry: core services (identity, hospitals, staff, care relationships, audit), clinical documents (upload, analysis, review, prescriptions), resources (wards, beds, Lock--Confirm bookings, appointments), medicine and insurance (stock, sourcing, policies, claims) and notifications. A sixth module exposes a read-only FHIR facade. Modules share a relational store but not one another's internals, and they communicate through service calls or domain events.
 
-\begin{figure}[h]
+\begin{figure}[!htbp]
 \centering
 \input{figures/tikz_architecture}
 \caption{MediAgent architecture. Solid arrows are synchronous calls; dashed arrows are asynchronous events. A request reaches a module only after authentication, the role check and the tenant or care-relationship check. Events are written as outbox rows in the same transaction as the state change, then delivered to consumers and fanned out to connected clients through Redis}\label{fig:architecture}
@@ -850,7 +850,7 @@ The pipeline converts an uploaded document into an advisory structured record th
 
 The model runs locally rather than through a hosted API, so no clinical text leaves the institution. We used Qwen2.5-14B-Instruct \cite{qwen2024qwen25} (Ollama build \texttt{qwen2.5:14b}, digest \texttt{7cdf5a0187d5}, 4-bit quantised) at temperature 0 with a fixed seed. It was selected over Llama~3 8B on 100 development reports before any test data were used (quadratic weighted kappa 0.88 versus 0.71). Two rubrics are used, one for emergency triage records and one for radiology reports; the few-shot configuration adds eight worked examples, two per class, drawn from the development split.
 
-\begin{figure}[h]
+\begin{figure}[!htbp]
 \centering
 \input{figures/tikz_pipeline}
 \caption{Clinical-document pipeline. Failures at the acquisition or validation stage are recorded as failures and never become clinical content. Only a clinician's decision turns a pending suggestion into a decision-support record}\label{fig:pipeline}
@@ -876,7 +876,7 @@ both checked by the same conditional update that commits it. A sweeper in every 
 
 The deployed configuration combines the Redis mutex with the database-validated transition. To learn which layer actually provides safety, the implementation can run each layer alone (Section~\ref{subsec:res-booking}).
 
-\begin{figure}[h]
+\begin{figure}[!htbp]
 \centering
 \input{figures/tikz_lockconfirm}
 \caption{Lock--Confirm states. Every transition is a conditional update validated against the stored state, so a stale client, a duplicate request or a racing sweeper cannot make an invalid transition. \texttt{CONFIRMED} denotes a committed reservation, not physical occupancy}\label{fig:lockconfirm}
@@ -895,7 +895,7 @@ All data are public and de-identified; no data were collected for this study (Ta
 
 The three sources of a triage level in the primary cohort did not see the same information. The automated methods saw only the structured record available at triage. The triage nurses saw the patient at the bedside, including appearance, distress and history that the record does not capture. The experts assigned the reference retrospectively from the medical record, which also contains information recorded after triage and may have included the nurses' own assessment. The reference is therefore the best available standard, not ground truth observed under the same conditions. This asymmetry favours the nurses: part of the gap between nurses and models reflects information the models never had, so the gap is an upper bound on what better modelling of the same record could close, and the nurses' agreement may be inflated if the experts saw their assessment. We therefore use the nurses as a reference point for current practice, not as a like-for-like contest, and compare the automated methods with one another on identical inputs.
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \caption{Data used in the evaluation}\label{tab:data}
 \begin{tabular*}{\textwidth}{@{\extracolsep\fill}p{0.25\textwidth}p{0.36\textwidth}p{0.30\textwidth}@{}}
 \toprule
@@ -924,13 +924,13 @@ On the primary cohort the deployed configuration (few-shot examples and JSON sch
 
 The model's errors had a direction. It over-triaged \KtasFewOver{} visits and under-triaged \KtasFewUnder, whereas the nurses over-triaged \KtasNurseOver{} and under-triaged \KtasNurseUnder{} (Figure~\ref{fig:confusion}); most of the model's over-triage moved KTAS~4 patients into the R2 class. Of the \KtasTestRThree{} high-risk patients, the model recognised \KtasFewHighRecall{} as R3 and placed \KtasFewHighMiss{} in R0 or R1, against \KtasBertHighMiss{} for BioBERT and \KtasNurseHighMiss{} for the nurses. Neither pipeline component changed agreement measurably: without the worked examples accuracy was \KtasZeroAcc{} ($p$\,=\,\KtasPZero), and without the schema \KtasFreeAcc{} ($p$\,=\,\KtasPFree). No configuration produced an unusable output, so the schema's measured role here was to guarantee a well-formed record rather than to improve agreement. The pattern held at both hospitals ($\kappa$ \KtasLocalFewKappa{} at the local and \KtasRegionalFewKappa{} at the regional hospital, against \KtasLocalNurseKappa{} and \KtasRegionalNurseKappa{} for the nurses). Median model time was \KtasFewLatency\,s per record on the test laptop.
 
-\begin{figure}[h]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_clinical}
 \caption{Agreement with expert triage on the primary cohort. Every automated method, including the LLM pipeline in three configurations, falls in the same band, well below the triage nurses who assessed the same patients}\label{fig:clinical}
 \end{figure}
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \caption{Agreement with expert triage, primary cohort (\KtasEvalN{} visits). Under and Over: assigned class below or above the reference; R3 missed: high-risk patients assigned R0 or R1}\label{tab:clinical}
 \footnotesize
 \setlength{\tabcolsep}{3.2pt}
@@ -953,7 +953,7 @@ LLM few-shot, free-form & \KtasFreeAcc & {\KtasFreeAccLo--\KtasFreeAccHi} & \Kta
 \footnotetext{$^{*}$Deployed configuration.}
 \end{table}
 
-\begin{figure}[h]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_confusion}
 \caption{Confusion matrices on the primary cohort. The model spreads cases across neighbouring classes, mostly upwards; the nurses' matrix is close to diagonal}\label{fig:confusion}
@@ -970,13 +970,13 @@ In the OCR sub-study, \OcrDigitalN{} test reports were each rendered as a digita
 
 \emph{Results.} Figure~\ref{fig:conflicts} and Table~\ref{tab:booking} show the outcome. Without coordination the race was frequent: \ListNoneFourMean{} conflicting confirmations per run in the listing workload with four processes and \HotNoneFourMean{} in the hot-spot workload. A process-local lock prevented every conflict with one process but not with four (\ListLocalFourMin--\ListLocalFourMax{} and \HotLocalFourMin--\HotLocalFourMax{} per run), because each process had its own lock. The Redis mutex alone, with its default 5\,s lease, prevented conflicts in the hot-spot workload but not in the listing workload (\ListRedisFourMin--\ListRedisFourMax{} per run). Repeating the listing runs with a 60\,s lease removed them all, which identifies the cause: under load the critical section, mostly waiting for the database write lock (median hold \ListRedisFourHold\,ms, 95th percentile \ListRedisFourHoldHi\,ms), outlived the lease, and a second request entered while the first was still inside. In the hot-spot workload the same critical section was short (median hold \HotRedisFourHold\,ms), well within the lease, which is why the same mutex let no conflict through there. The longer lease diagnoses the failure but is not a remedy: it only moves the threshold, since any pause longer than the lease (a slow disk, a scheduling stall or a network partition) reopens the window, and a process whose lease has expired cannot tell that it has lost the lock unless the protected write is itself checked \cite{gray1989leases}. Every condition that validated the transition in the database (a single transaction, the conditional update, the unique index, or the mutex combined with the conditional update) produced no conflicting confirmation in any run of either workload. No run had a server error, and no hold was left unresolved.
 
-\begin{figure}[h]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_conflicts}
 \caption{Conflicting bed confirmations by coordination mechanism, \Patients{} concurrent patients, five runs each. Red bars mark conditions that produced conflicts in at least one run. Only mechanisms that validate the transition in the database were conflict-free in both workloads}\label{fig:conflicts}
 \end{figure}
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \caption{Bed reservation under concurrency (\Patients{} patients; mean of five runs, range in brackets). Hold latency is the median time from a patient's first request to an acquired hold; lock is the median mutex acquisition time}\label{tab:booking}
 \begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcccc@{}}
 \toprule
@@ -1011,7 +1011,7 @@ Liveness and failure behaviour were tested separately. With a \RecTtl\,s hold ti
 
 \emph{Results.} All tests passed (Table~\ref{tab:security}): \SecCrossPass/\SecCrossN{} cross-tenant attempts were blocked with no change of state, \SecRbacPass/\SecRbacN{} role violations were rejected, \SecPatientPass/\SecPatientN{} patient-record attempts without entitlement were refused, and every positive control succeeded. \SecTested{} routes were tested directly and the remaining public or self-scoped routes were exempt with reasons; \SecUntested{} were untested. These tests found two defects during development, a deadlock in denial auditing and a server error on a duplicate stock item, both fixed before the reported run.
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \caption{Authorisation tests over the HTTP API. Every negative test has a positive control}\label{tab:security}
 \begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcc@{}}
 \toprule
@@ -1032,7 +1032,7 @@ Indirect paths & \SecIndirectPass/\SecIndirectN & \SecIndirectCtrlPass/\SecIndir
 
 \emph{Results.} All workflow runs succeeded in every configuration, and every event reached its consumers in the process that produced it (Figure~\ref{fig:events}). Delivery to users differed. With four processes the in-memory bus reached the patient's socket for only \EvMemFourWsBed{} of \EvRunsBed{} bed holds and \EvMemFourWsRx{} of \EvRunsRx{} sourcing results, because a process can notify only the sockets it holds; the outbox with Redis fan-out reached all \EvOutboxWsBed{} and \EvOutboxWsRx. Consumer latency was of the order of seconds in every configuration under this load (median \EvMemOneBedMed\,ms in one process, \EvOutboxBedMed\,ms with the outbox), dominated by queueing behind one consumer thread per process and database writes, not by the bus. In the crash test the server was killed abruptly during a burst of holds and restarted. Each design was crashed in \CrashReps{} separate runs, and the number of holds committed before the kill varied between runs (\CrashDirectMin--\CrashDirectMax{} for the in-memory bus, \CrashOutboxMin--\CrashOutboxMax{} for the outbox), so the two designs have different totals. In the in-memory runs, \CrashDirectCommitted{} holds were committed in total and the notifications of \CrashDirectLost{} of them were never delivered, with losses in \CrashDirectRunsLost{} of the \CrashReps{} runs. In the outbox runs, \CrashOutboxCommitted{} holds were committed in total and the notifications of all \CrashOutboxCommitted{} were delivered after restart, with \CrashOutboxDup{} duplicate effects. When the notification consumer was made to fail on every event, all \FaultN{} bookings, confirmations and prescriptions still committed, \FaultFailures{} failures were recorded, and medicine sourcing completed for all \FaultOrders{} prescriptions.
 
-\begin{figure}[h]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_events}
 \caption{Event delivery. Left: share of bed-hold notifications and medicine-sourcing results that reached the patient's open socket. With four processes the in-memory bus reaches only users connected to the process that produced the event. Right: committed holds whose event was delivered when the server was killed mid-burst and restarted, summed over five runs per design}\label{fig:events}
@@ -1044,7 +1044,7 @@ Indirect paths & \SecIndirectPass/\SecIndirectN & \SecIndirectCtrlPass/\SecIndir
 
 \emph{Results.} Throughput was already at its ceiling at 100 virtual users, \LoadLowRps{} requests/s, and stayed there: \LoadMidRps{} at 500 and \LoadHighRps{} at 1,000 (Fig.~\ref{fig:load}). Additional users therefore only queued: median response time rose from \LoadLowMed\,ms to \LoadMidMed{} and \LoadHighMed\,ms, and the 95th percentile from \LoadLowPninefive{} to \LoadHighPninefive\,ms. Error rates stayed at or below \LoadMidErr. No acceptance threshold was set in advance, so we report the curve rather than a pass or fail; the single SQLite writer and a laptop host bound this configuration.
 
-\begin{figure}[h]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_load}
 \caption{Load test, mean of three runs per level. Left: response-time percentiles. Right: throughput, with range across runs. Throughput saturated by 100 virtual users; further load raised latency}\label{fig:load}

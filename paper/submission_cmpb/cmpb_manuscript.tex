@@ -705,12 +705,14 @@
 
 % AUTHOR INPUT REQUIRED: ORCID iDs, e-mail addresses of all authors, full name of "PSIT" and postal address.
 \author[psit]{Ananya Agarwal}
+\ead{ananya27.agr@gmail.com}
 \author[psit]{Anandi Singh}
+\ead{anandisingh0001@gmail.com}
 \author[psit]{Anand Rawat\corref{cor1}}
 \ead{anandrawat_yzack@ieee.org}
 \author[psit]{Brijesh Kumar Chaurasia}
 \cortext[cor1]{Corresponding author.}
-\affiliation[psit]{organization={Department of Computer Science and Engineering, PSIT},
+\affiliation[psit]{organization={Department of Computer Science and Engineering, Pranveer Singh Institute of Technology},
             city={Kanpur},
             country={India}}
 
@@ -812,6 +814,26 @@ Patients are not tenant-owned, because one patient may be treated by several hos
 \subsection{Events}\label{subsec:events}
 An event (for example \texttt{BED\_LOCKED} or \texttt{PRESCRIPTION\_CREATED}) is written as an outbox row in the same transaction as the change that causes it. A dispatcher in every server process claims unsent rows with a conditional update, runs each consumer in its own transaction and then marks the row delivered; unfinished claims are reclaimed, so delivery is at least once, and a unique per-consumer receipt makes redelivery harmless. Notifications are fanned out through Redis to whichever process holds the user's WebSocket. For comparison the system can instead publish from memory after commit, the design the outbox replaces.
 
+\begin{widefigure}
+\centering
+% Shared by all manuscript versions.
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize, x=1mm, y=1mm,
+  s/.style={draw, rounded corners=4pt, minimum width=28mm, minimum height=10mm, align=center, line width=0.8pt},
+  lab/.style={font=\scriptsize, align=center, inner sep=1pt},
+  arr/.style={-{Latex[length=2mm]}, thick, draw=black!75}]
+\node[s, draw=mdaqua!80!black, fill=mdaqua!14] (a) at (0,0) {\texttt{AVAILABLE}};
+\node[s, draw=mdorange, fill=mdorange!12] (l) at (62,0) {\texttt{TEMPORARILY\_}\\\texttt{LOCKED}};
+\node[s, draw=mdblue, fill=mdblue!10] (c) at (124,0) {\texttt{CONFIRMED}};
+\draw[arr] (a) -- node[lab, above=1mm]{Phase 1: conditional\\update + hold row} (l);
+\draw[arr] (l) -- node[lab, above=1mm]{Phase 2: confirm\\if $t_c<t_{\mathrm{exp}}$} (c);
+\draw[arr, dashed, draw=mdorange] (l.south) -- (62,-12) -- node[lab, below=0.5mm]{expiry sweep or cancellation (conditional update)} (0,-12) -- (a.south);
+\draw[arr, dashed, draw=mdblue] (c.north) -- (124,14) -- node[lab, above=0.5mm]{release by hospital staff} (0,14) -- (a.north);
+\end{tikzpicture}}
+
+\caption{Lock--Confirm states. Every transition is a conditional update validated against the stored state}\label{fig:lockconfirm}
+\end{widefigure}
+
 \subsection{Clinical document pipeline}\label{subsec:pipeline}
 Uploads are checked for type, size and content signature; text is taken from digital PDFs, and scanned documents go to Tesseract OCR \cite{smith2007tesseract,james2024ocrrecords} (Fig.~\ref{fig:pipeline}). The cleaned text is sent with a rubric, and optionally eight worked examples from the development split, to a locally hosted LLM, Qwen2.5-14B-Instruct \cite{qwen2024qwen25} (4-bit, temperature 0, fixed seed), so that no clinical text leaves the institution. The model was chosen over Llama~3 8B on development data before any test record was used. Output is constrained to a JSON schema (findings, summary, risk category) and validated; an invalid response is retried once and otherwise recorded as a failure. The risk category maps to four ordinal classes, R0 (routine) to R3 (high). A result stays pending until a clinician of a hospital with a care relationship accepts, revises or rejects it; patients see only reviewed results, and model output has no path to bookings, prescriptions or permissions. The clinician review is a workflow that the system enforces and that we tested functionally: a result cannot reach a patient or another module before a clinician's decision. It has not been evaluated with clinicians, and we make no claim about how clinicians would use it.
 
@@ -847,42 +869,34 @@ For a bed $b$ and an overlapping interval $\omega$, at most one confirmed reserv
 
 \begin{widefigure}
 \centering
-% Shared by all manuscript versions.
-\resizebox{\linewidth}{!}{%
-\begin{tikzpicture}[font=\footnotesize, x=1mm, y=1mm,
-  s/.style={draw, rounded corners=4pt, minimum width=28mm, minimum height=10mm, align=center, line width=0.8pt},
-  lab/.style={font=\scriptsize, align=center, inner sep=1pt},
-  arr/.style={-{Latex[length=2mm]}, thick, draw=black!75}]
-\node[s, draw=mdaqua!80!black, fill=mdaqua!14] (a) at (0,0) {\texttt{AVAILABLE}};
-\node[s, draw=mdorange, fill=mdorange!12] (l) at (62,0) {\texttt{TEMPORARILY\_}\\\texttt{LOCKED}};
-\node[s, draw=mdblue, fill=mdblue!10] (c) at (124,0) {\texttt{CONFIRMED}};
-\draw[arr] (a) -- node[lab, above=1mm]{Phase 1: conditional\\update + hold row} (l);
-\draw[arr] (l) -- node[lab, above=1mm]{Phase 2: confirm\\if $t_c<t_{\mathrm{exp}}$} (c);
-\draw[arr, dashed, draw=mdorange] (l.south) -- (62,-12) -- node[lab, below=0.5mm]{expiry sweep or cancellation (conditional update)} (0,-12) -- (a.south);
-\draw[arr, dashed, draw=mdblue] (c.north) -- (124,14) -- node[lab, above=0.5mm]{release by hospital staff} (0,14) -- (a.north);
-\end{tikzpicture}}
-
-\caption{Lock--Confirm states. Every transition is a conditional update validated against the stored state}\label{fig:lockconfirm}
+\includegraphics[width=\linewidth]{figures/fig_clinical}
+\caption{Agreement with expert triage on the primary cohort. All automated methods, including three LLM configurations, fall in one band well below the nurses who assessed the same patients}\label{fig:clinical}
 \end{widefigure}
 
 \subsection{Data}\label{subsec:data}
 All data are public and de-identified. The primary clinical cohort is the S1 dataset of Moon et al.\ \cite{moon2019ktas}: \KtasN{} adult emergency-department visits at two Korean hospitals, each with the triage nurse's KTAS level and a reference level assigned retrospectively by three triage experts. Each visit is rendered as the record available at triage (complaint, age, sex, arrival mode, injury, mental status, pain, vital signs); later information and the nurse's level are withheld. The sources therefore saw different information: the methods only the triage record, the nurses the patient at the bedside, and the experts the full record, which includes later information and may include the nurses' assessment. The reference is the best available standard rather than ground truth seen under the same conditions; the asymmetry favours the nurses, so we use them as a reference point for current practice and compare the automated methods with one another on identical inputs. KTAS maps to R3 = levels 1--2, R2 = 3, R1 = 4 and R0 = 5. The secondary cohort is the Indiana University chest radiograph collection \cite{demnerfushman2016iu}: \IuCohort{} reports after exclusions, labelled R0--R3 by a fixed rule over the human MeSH indexing, written before any model was run and not reviewed by a clinician. Both cohorts were split 60/10/30 (training, development, test) with stratification and a fixed seed; the radiology LLM runs used a stratified 400-report subset of the test split. For the system experiments, bed counts and occupancy of Indiana hospitals come from the HHS hospital capacity dataset and drug identities from the FDA National Drug Code directory; accounts and stock are generated.
+
+\begin{widefigure}
+\centering
+\includegraphics[width=\linewidth]{figures/fig_confusion}
+\caption{Confusion matrices on the primary cohort. The model's errors spread to neighbouring classes, mostly upwards; the nurses' matrix is close to diagonal}\label{fig:confusion}
+\end{widefigure}
 
 \subsection{Experiments and statistics}\label{subsec:experiments}
 \emph{Clinical.} The deployed configuration (examples and schema) was compared with a vital-sign and keyword rule, TF-IDF with logistic regression, and BioBERT \cite{lee2020biobert} fine-tuned with three seeds (epoch and seed chosen on development macro-F1), all fitted on training data only; the nurses' KTAS is the human comparator. Ablations removed the examples or the schema. Prompts and settings were fixed before test data were processed. We report accuracy with Wilson intervals, macro F1, quadratic-weighted $\kappa$ \cite{cohen1968kappa} with 2,000-sample bootstrap intervals, under- and over-triage, and high-risk (R3) patients assigned R0 or R1; paired comparisons use the exact McNemar test \cite{mcnemar1947}. For OCR, \OcrDigitalN{} test reports were rendered as digital PDFs, clean scans and degraded scans and passed through the full pipeline.
 
 \emph{System.} Experiments ran on one laptop (\HostCpu, \HostRam\,GB RAM; NVIDIA RTX~3060 6\,GB for inference) with SQLite and four independent server processes. For concurrency, 1,000 virtual patients (k6) each held and confirmed a bed at once, in a listing workload over \PoolBeds{} free beds of \PoolHospitals{} hospitals and a hot-spot workload over \HotBeds{} beds; ten coordination conditions ran five times each, and conflicts were counted from the database. Recovery tests abandoned \RecBeds{} holds, timed \RaceN{} confirmations around expiry and killed Redis mid-burst. Event tests ran \EvRunsBed{} bed holds and \EvRunsRx{} prescriptions with every patient connected by WebSocket, killed the server mid-burst five times per design and made a consumer fail on every event. Authorisation tests assumed an authenticated user of one hospital sending arbitrary requests, or a client with missing, forged or wrong-type credentials; a compromised server or signing key, stolen credentials, denial of service and injection attacks were out of scope. Tests were generated from the permission table (every action with every role lacking it), from \SecOps{} hospital-scoped operations crossed with \SecPairs{} pairs of real hospitals, and from the routes in the application's OpenAPI description, and each was paired with a positive control. The system privilege $S(u)$ is held only by a system-administrator account created at installation for platform operations; it crosses hospitals by design, so it was excluded from the cross-tenant tests, and we confirmed that it cannot be obtained by self-registration or a forged token. Load tests ran 100, 500 and 1,000 virtual users three times each.
 
+\begin{widefigure}
+\centering
+\includegraphics[width=\linewidth]{figures/fig_conflicts}
+\caption{Conflicting bed confirmations by coordination mechanism, 1,000 concurrent patients, five runs each. Only mechanisms that validate the transition in the database were conflict-free in both workloads}\label{fig:conflicts}
+\end{widefigure}
+
 \section{Results}\label{sec:results}
 
 \subsection{Agreement with expert triage}\label{subsec:res-clinical}
 The test split held \KtasEvalN{} visits (\KtasTestRZero{} R0, \KtasTestROne{} R1, \KtasTestRTwo{} R2, \KtasTestRThree{} R3), and every method assigned a class to every visit (Fig.~\ref{fig:clinical}, Table~\ref{tab:clinical}). The nurses agreed with the experts on \KtasNurseAcc{} of visits ($\kappa$ \KtasNurseKappa). The deployed LLM reached \KtasFewAcc{} ($\kappa$ \KtasFewKappa), far below the nurses (McNemar $p$\,\KtasPNurse) and no different from the rule ($p$\,=\,\KtasPRule) or logistic regression ($p$\,=\,\KtasPLinear). BioBERT was more accurate (\KtasBertAcc; $p$\,=\,\KtasPBert) with similar weighted agreement ($\kappa$ \KtasBertKappa) and never assigned R0. The model over-triaged \KtasFewOver{} visits and under-triaged \KtasFewUnder, against \KtasNurseOver{} and \KtasNurseUnder{} for the nurses (Fig.~\ref{fig:confusion}); it placed \KtasFewHighMiss{} of \KtasTestRThree{} high-risk patients in R0 or R1 (BioBERT \KtasBertHighMiss, nurses \KtasNurseHighMiss). Removing the examples (\KtasZeroAcc; $p$\,=\,\KtasPZero) or the schema (\KtasFreeAcc; $p$\,=\,\KtasPFree) did not change accuracy, and no configuration produced an unusable output. Median model time was \KtasFewLatency\,s per record.
-
-\begin{widefigure}
-\centering
-\includegraphics[width=\linewidth]{figures/fig_clinical}
-\caption{Agreement with expert triage on the primary cohort. All automated methods, including three LLM configurations, fall in one band well below the nurses who assessed the same patients}\label{fig:clinical}
-\end{widefigure}
 
 \begin{widetable}
 \caption{Agreement with expert triage (\KtasEvalN{} visits). Under/Over: assigned class below/above the reference; R3 missed: high-risk patients assigned R0 or R1. $^{*}$Deployed configuration}\label{tab:clinical}
@@ -906,23 +920,11 @@ LLM few-shot, free-form & \KtasFreeAcc & \KtasFreeAccLo--\KtasFreeAccHi & \KtasF
 \end{tabular*}
 \end{widetable}
 
-\begin{widefigure}
-\centering
-\includegraphics[width=\linewidth]{figures/fig_confusion}
-\caption{Confusion matrices on the primary cohort. The model's errors spread to neighbouring classes, mostly upwards; the nurses' matrix is close to diagonal}\label{fig:confusion}
-\end{widefigure}
-
 \subsection{Radiology reports and text acquisition}\label{subsec:res-iu}
 On the \IuEvalN{} radiology test reports (\IuEvalRThree{} of them R3), the deployed configuration reached an accuracy of \IuFewAcc{} ($\kappa$ \IuFewKappa) against the indexing-derived labels, below fine-tuned BioBERT (\IuBertAcc, $\kappa$ \IuBertKappa; McNemar $p$\,\IuPBert) and the rule (\IuRuleAcc; $p$\,\IuPRule); without examples it reached \IuZeroAcc{} ($p$\,=\,\IuPZero). Its errors were mostly under-triage (\IuFewUnder{} reports, against \IuFewOver{} over-triaged) and almost all to an adjacent class (\IuFewNonAdj{} non-adjacent). It placed \IuFewHighHit{} of the \IuEvalRThree{} potentially acute reports in R3, as many as the rule and more than BioBERT (\IuBertHighHit) or the zero-shot configuration (\IuZeroHighHit), and none in R0 or R1; with so few such reports this difference is indicative only. For normal versus abnormal its sensitivity was \IuFewSens{} and specificity \IuFewSpec. In the OCR sub-study (\OcrDigitalN{} reports per condition), digital PDFs were read without OCR and every clean or degraded scan was routed to OCR, with mean character error rates of \OcrScanCer{} and \OcrDegradedCer{} (95th percentile \OcrScanCerHi{} and \OcrDegradedCerHi); the model's class was unchanged from the digital version for \OcrScanSame{} and \OcrDegradedSame{} of reports.
 
 \subsection{Concurrent reservation and recovery}\label{subsec:res-booking}
 Without coordination, conflicting confirmations were frequent: \ListNoneFourMean{} per run in the listing workload and \HotNoneFourMean{} in the hot-spot workload with four processes (Fig.~\ref{fig:conflicts}). A process-local lock prevented them with one process but not with four (\ListLocalFourMin--\ListLocalFourMax{} per run). The Redis mutex alone, with a 5\,s lease, still let \ListRedisFourMin--\ListRedisFourMax{} through per listing run: the critical section, mostly waiting for the database write lock (median \ListRedisFourHold\,ms), outlived the lease, which a 60\,s lease confirmed by removing them. In the hot-spot workload the critical section was short (median \HotRedisFourHold\,ms) and the 5\,s lease let no conflict through. The longer lease is a diagnostic, not a remedy: any pause longer than a lease reopens the window, and an expired holder cannot tell that it lost the lock unless the write itself is checked \cite{gray1989leases}. Every condition that validated the transition in the database (single transaction, conditional update, unique index, or mutex plus conditional update) produced no conflict in any run, with no server errors. All \RecBeds{} abandoned holds were recovered, none early, a median \RecDelayMed\,s after expiry; all \RecStale{} late confirmations were rejected. Of \RaceN{} confirmations racing the sweeper at expiry, \RaceOk{} succeeded and \RaceRejected{} were rejected, with \RaceBad{} inconsistent outcomes. When Redis was killed mid-burst, the mutex-only mode fell back to a local lock and produced \OutageRedisMin--\OutageRedisMax{} conflicts per run; the combined mode produced none in \OutageReps{} runs.
-
-\begin{widefigure}
-\centering
-\includegraphics[width=\linewidth]{figures/fig_conflicts}
-\caption{Conflicting bed confirmations by coordination mechanism, 1,000 concurrent patients, five runs each. Only mechanisms that validate the transition in the database were conflict-free in both workloads}\label{fig:conflicts}
-\end{widefigure}
 
 \subsection{Events}\label{subsec:res-events}
 All workflow runs succeeded in every configuration (Fig.~\ref{fig:events}). With four processes the in-memory bus reached the patient's socket for only \EvMemFourWsBed{} of \EvRunsBed{} bed holds and \EvMemFourWsRx{} of \EvRunsRx{} sourcing results, because a process can notify only its own sockets; the outbox with Redis reached all of them. Each design was crashed in \CrashReps{} separate runs, and the holds committed before the kill varied by run (\CrashDirectMin--\CrashDirectMax{} and \CrashOutboxMin--\CrashOutboxMax), so the totals differ: with the in-memory bus the notifications of \CrashDirectLost{} of \CrashDirectCommitted{} committed holds were never delivered, whereas with the outbox all \CrashOutboxCommitted{} of \CrashOutboxCommitted{} were delivered after restart, with \CrashOutboxDup{} duplicate effects. With the notification consumer failing on every event, all \FaultN{} actions still committed and medicine sourcing completed for all \FaultOrders{} prescriptions.

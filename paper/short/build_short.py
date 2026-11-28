@@ -12,6 +12,10 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 PAPER = HERE.parent
+EARLY_FLOATS = [("fig:lockconfirm", "\\subsection{Clinical document pipeline}"),
+                ("fig:clinical", "\\subsection{Data}"),
+                ("fig:confusion", "\\subsection{Experiments and statistics}"),
+                ("fig:conflicts", "\\section{Results}")]
 VERSIONS = {"cmpb": ("cmpb.tex", "submission_cmpb", 3500, 50), "ht": ("ht.tex", "submission_ht", 3500, None)}
 
 
@@ -40,6 +44,14 @@ def build(name):
     body = (HERE / "body.tex").read_text(encoding="utf8")
     macros = (PAPER / "results_macros.tex").read_text(encoding="utf8")
     tex = tex.replace("\\input{results_macros}", "% ---- result macros generated from results/ (experiments/e13_macros.py)\n" + macros)
+    if name == "cmpb":
+        # Two-column layout: a full-width figure can only appear at the top of a later page, so define the
+        # results figures earlier in the source to keep each within a page of its first citation.
+        for label, anchor in EARLY_FLOATS:
+            block = re.search(r"\\begin\{widefigure\}(?:(?!\\end\{widefigure\}).)*?\\label\{" + label + r"\}.*?\\end\{widefigure\}\n*", body, re.S)
+            assert block and anchor in body, label
+            body = body.replace(block.group(0), "")
+            body = body.replace(anchor, block.group(0) + anchor, 1)
     tex = tex.replace("\\input{body}", "% ---- main text\n" + body)
     tex = tex.replace("\\input{abstract_parts}", (PAPER / "abstract_parts.tex").read_text(encoding="utf8"))
     for tikz in re.findall(r"\\input\{(figures/tikz_\w+)\}", tex):

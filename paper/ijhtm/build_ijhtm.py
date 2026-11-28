@@ -255,7 +255,7 @@ def main():
     body = body.replace("\\botrule", "\\bottomrule")
     body = re.sub(r"\\footnotetext\{(.*?)\}\n", r"\\par\\smallskip{\\footnotesize \1}\n", body)
     body = convert_citations(body)
-    body = re.sub(r"\\begin\{figure\}\[[^]]*\]", r"\\begin{figure}", body)
+    body = re.sub(r"\\begin\{(figure|table)\}(\[[^]]*\])?", r"\\begin{\1}[!htbp]", body)
 
     cited = []
     for g in re.findall(r"\\cite[pt]?\{([^}]*)\}", body + (HERE / "declarations.tex").read_text(encoding="utf8")):
