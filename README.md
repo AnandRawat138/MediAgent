@@ -1,8 +1,8 @@
 # MediAgent
 
-MediAgent is a multi-hospital (multi-tenant) hospital information system with a clinician-gated large language model (LLM) pipeline for clinical documents. This repository holds the system, every experiment, the raw result files and the manuscript sources for the study *"Where does safety come from? An empirical evaluation of a multi-tenant hospital information system with clinician-gated LLM triage on public data"*.
+MediAgent is a multi-hospital (multi-tenant) hospital information system with a clinician-gated large language model (LLM) pipeline for clinical documents. This repository holds the system, every experiment and the raw result files for the study *"Where does safety come from? An empirical evaluation of a multi-tenant hospital information system with clinician-gated LLM triage on public data"*.
 
-Every number in the manuscript is generated from the files in `results/` by `experiments/e13_macros.py`; no result is typed by hand.
+Every number reported in the study is generated from the files in `results/` by `experiments/e13_macros.py`; no result is typed by hand.
 
 > **Not for clinical use.** MediAgent is a research prototype. The LLM output is advisory and has not been evaluated with clinicians.
 
@@ -15,7 +15,6 @@ Every number in the manuscript is generated from the files in `results/` by `exp
 | `experiments/` | Data preparation, baselines, LLM runs, system experiments (concurrency, recovery, events, authorisation, load), analysis, figures and result macros. |
 | `results/` | Raw outputs and summaries of every experiment, including per-record model outputs. |
 | `data/` | Public reference data and derived splits (see *Data* below). |
-| `paper/` | Manuscript sources: full version (`mediagent_jms.tex`), condensed versions (`short/`), Inderscience version (`ijhtm/`), figures and bibliography. |
 
 ## Data
 
@@ -61,15 +60,7 @@ bash run_system.sh                   # concurrency, recovery, events, load, auth
 python e12_system_summary.py && python e15_figures.py && python e13_macros.py
 ```
 
-Each step keeps its result files and resumes if interrupted. `e13_macros.py` writes `paper/results_macros.tex`, from which every manuscript version takes its numbers.
-
-## Building the manuscripts
-
-```bash
-cd paper
-python short/build_short.py          # condensed versions
-python ijhtm/build_ijhtm.py          # Inderscience version
-```
+Each step keeps its result files and resumes if interrupted. `e15_figures.py` draws the figures into `results/figures/`, and `e13_macros.py` writes every reported number as a LaTeX macro to `paper/results_macros.tex` (the manuscript sources themselves are not part of this repository).
 
 ## Licence
 
