@@ -33,3 +33,6 @@ paper/ijhtm/_sample.*
 # local secrets
 .env
 .env.*
+
+# manuscripts are kept private (removed from the public repository)
+paper/
