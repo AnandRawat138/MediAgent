@@ -1,0 +1,12 @@
+{
+  "reps": 3,
+  "duration": "60s",
+  "think_mean_s": "0.1",
+  "server_processes": 4,
+  "lock_mode": "redis_cas",
+  "llm": "off",
+  "hospitals": 61,
+  "patients": 2000,
+  "free_beds": 3178,
+  "client_and_server_on_same_host": true
+}

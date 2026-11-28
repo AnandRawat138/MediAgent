@@ -1,0 +1,47 @@
+{
+ "mode": "none",
+ "workers": 1,
+ "workload": "listing",
+ "rep": 2,
+ "wall_seconds": 14.212773600127548,
+ "db": {
+  "confirmed": 608,
+  "distinct_beds_confirmed": 546,
+  "conflicting_confirmations": 62,
+  "beds_double_booked": 58,
+  "holds_unresolved": 0,
+  "distinct_beds_active": 546
+ },
+ "holds_taken": 608,
+ "confirms_ok": 608,
+ "lost_race": 1532,
+ "no_beds": 696,
+ "server_errors": 0,
+ "connection_retries": 3426,
+ "http_failed_rate": 0.3802441731409545,
+ "http_reqs": 9010,
+ "hold_ms": {
+  "med": 6410,
+  "p(95)": 11587.3,
+  "p(99)": 12367.93
+ },
+ "confirm_ms": {
+  "med": 1565.5,
+  "p(95)": 2439.999999999998
+ },
+ "protocol_ms": {
+  "med": 11044.5,
+  "p(95)": 13148.05,
+  "p(99)": 13253.02
+ },
+ "lock_ms": {
+  "med": null,
+  "p(95)": null,
+  "p(99)": null
+ },
+ "http_ms": {
+  "med": 938.7531,
+  "p(95)": 2660.187914999999,
+  "p(99)": 3194.0943310000002
+ }
+}

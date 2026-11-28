@@ -1,0 +1,32 @@
+{
+  "digital": {
+    "n": 60,
+    "routed_to_ocr": 0,
+    "cer_mean": 0.0,
+    "cer_median": 0.0,
+    "cer_p95": 0.0,
+    "accuracy": 0.7333333333333333,
+    "failed": 0,
+    "same_prediction_as_digital": 1.0
+  },
+  "scan": {
+    "n": 60,
+    "routed_to_ocr": 60,
+    "cer_mean": 0.0008090007777916873,
+    "cer_median": 0.0,
+    "cer_p95": 0.0036971059365766066,
+    "accuracy": 0.75,
+    "failed": 0,
+    "same_prediction_as_digital": 0.9833333333333333
+  },
+  "degraded": {
+    "n": 60,
+    "routed_to_ocr": 60,
+    "cer_mean": 0.0007148085036158062,
+    "cer_median": 0.0,
+    "cer_p95": 0.003152984297555083,
+    "accuracy": 0.7333333333333333,
+    "failed": 0,
+    "same_prediction_as_digital": 1.0
+  }
+}

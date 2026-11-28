@@ -1,0 +1,35 @@
+# environments and dependencies
+.venv/
+node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# third-party binaries (download from their official releases)
+tools/
+tools_dl/
+
+# data that is not ours to redistribute, or is regenerated
+data/raw/indiana_reports.csv
+data/processed/*.csv
+data/processed/few_shot.json
+data/uploads/
+data/runs/
+data/*.db
+*.db-wal
+*.db-shm
+
+# LaTeX build products
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+*.toc
+paper/ijhtm/_sample.*
+
+# local secrets
+.env
+.env.*

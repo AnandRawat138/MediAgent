@@ -1,0 +1,48 @@
+{
+  "checkpoint": "dmis-lab/biobert-base-cased-v1.1",
+  "epochs": 4,
+  "batch": 16,
+  "lr": 3e-05,
+  "max_len": 512,
+  "n_train": 760,
+  "test_reports_truncated": 0,
+  "primary_seed": 42,
+  "seeds": [
+    {
+      "seed": 42,
+      "dev_macro_f1": 0.5303694843168527,
+      "dev_accuracy": 0.7063492063492064,
+      "epoch": 4,
+      "train_seconds": 86.86421060562134
+    },
+    {
+      "seed": 43,
+      "dev_macro_f1": 0.48418003565062384,
+      "dev_accuracy": 0.6190476190476191,
+      "epoch": 3,
+      "train_seconds": 161.0123245716095
+    },
+    {
+      "seed": 44,
+      "dev_macro_f1": 0.500382226469183,
+      "dev_accuracy": 0.6587301587301587,
+      "epoch": 3,
+      "train_seconds": 100.81133508682251
+    }
+  ],
+  "test_accuracy_per_seed": [
+    0.5931758530183727,
+    0.5538057742782152,
+    0.5879265091863517
+  ],
+  "test_macro_f1_per_seed": [
+    0.44693834900731455,
+    0.4346652802535156,
+    0.4558897207392428
+  ],
+  "test_kappa_per_seed": [
+    0.523615174105879,
+    0.4349553683857067,
+    0.45667157864714547
+  ]
+}

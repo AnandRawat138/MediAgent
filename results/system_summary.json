@@ -1,0 +1,1178 @@
+{
+  "concurrency": {
+    "listing|none|1": {
+      "workload": "listing",
+      "mode": "none",
+      "processes": 1,
+      "reps": 5,
+      "conflicts": [
+        62,
+        62,
+        86,
+        78,
+        77
+      ],
+      "conflicts_mean": 73,
+      "conflicts_min": 62,
+      "conflicts_max": 86,
+      "confirmed_mean": 619,
+      "beds_double_booked_mean": 66.4,
+      "unresolved_total": 0,
+      "server_errors_total": 0,
+      "hold_ms_median_of_medians": 6345,
+      "hold_ms_p95_median": 11587.3,
+      "lock_ms_median": null,
+      "lock_ms_p95": null,
+      "wall_s_max": 17.578066300135106,
+      "connection_retries_mean": 2944
+    },
+    "listing|local|1": {
+      "workload": "listing",
+      "mode": "local",
+      "processes": 1,
+      "reps": 5,
+      "conflicts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "conflicts_mean": 0,
+      "conflicts_min": 0,
+      "conflicts_max": 0,
+      "confirmed_mean": 546,
+      "beds_double_booked_mean": 0,
+      "unresolved_total": 0,
+      "server_errors_total": 0,
+      "hold_ms_median_of_medians": 6050.5,
+      "hold_ms_p95_median": 12315,
+      "lock_ms_median": 0.0016996636986732483,
+      "lock_ms_p95": 0.002200133167207241,
+      "wall_s_max": 16.528674100060016,
+      "connection_retries_mean": 3376.8
+    },
+    "listing|none|4": {
+      "workload": "listing",
+      "mode": "none",
+      "processes": 4,
+      "reps": 5,
+      "conflicts": [
+        190,
+        186,
+        179,
+        186,
+        179
+      ],
+      "conflicts_mean": 184,
+      "conflicts_min": 179,
+      "conflicts_max": 190,
+      "confirmed_mean": 730,
+      "beds_double_booked_mean": 133.6,
+      "unresolved_total": 0,
+      "server_errors_total": 0,
+      "hold_ms_median_of_medians": 3725,
+      "hold_ms_p95_median": 10749.199999999999,
+      "lock_ms_median": null,
+      "lock_ms_p95": null,
+      "wall_s_max": 16.402566200122237,
+      "connection_retries_mean": 0.4
+    },
+    "listing|local|4": {
+      "workload": "listing",
+      "mode": "local",
+      "processes": 4,
+      "reps": 5,
+      "conflicts": [
+        136,
+        134,
+        113,
+        140,
+        118
+      ],
+      "conflicts_mean": 128.2,
+      "conflicts_min": 113,
+      "conflicts_max": 140,
+      "confirmed_mean": 674.2,
+      "beds_double_booked_mean": 105.8,
+      "unresolved_total": 0,
+      "server_errors_total": 0,
+      "hold_ms_median_of_medians": 4243.5,
+      "hold_ms_p95_median": 9336.600000000002,
+      "lock_ms_median": 0.001700129359960556,
+      "lock_ms_p95": 0.0021998072043061256,
+      "wall_s_max": 16.06219860026613,
+      "connection_retries_mean": 6.4
+    },
+    "listing|redis|4": {
+      "workload": "listing",
+      "mode": "redis",
+      "processes": 4,
+      "reps": 5,
+      "conflicts": [
+        28,
+        38,
+        29,
+        27,
+        27
+      ],
+      "conflicts_mean": 29.8,
+      "conflicts_min": 27,
+      "conflicts_max": 38,
+      "confirmed_mean": 575.8,
+      "beds_double_booked_mean": 28.6,
+      "unresolved_total": 0,
+      "server_errors_total": 0,
+      "hold_ms_median_of_medians": 5976,
+      "hold_ms_p95_median": 11093.799999999997,
+      "lock_ms_median": 0.5618499126285315,
+      "lock_ms_p95": 221.96001503616594,
+      "wall_s_max": 17.620300099719316,
+      "connection_retries_mean": 37
+    },
+    "listing|redis_ttl60|4": {
+      "workload": "listing",
+      "mode": "redis_ttl60",
+      "processes": 4,
+      "reps": 5,
+      "conflicts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "conflicts_mean": 0,
+      "conflicts_min": 0,
+      "conflicts_max": 0,
+      "confirmed_mean": 546,
+      "beds_double_booked_mean": 0,
+      "unresolved_total": 0,
+      "server_errors_total": 0,
+      "hold_ms_median_of_medians": 6867,
+      "hold_ms_p95_median": 12320,
+      "lock_ms_median": 0.4559000954031944,
+      "lock_ms_p95": 281.25582507345825,
+      "wall_s_max": 16.75797769986093,
+      "connection_retries_mean": 0
+    },
+    "listing|tx|4": {
+      "workload": "listing",
+      "mode": "tx",
+      "processes": 4,
+      "reps": 5,
+      "conflicts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "conflicts_mean": 0,
+      "conflicts_min": 0,
+      "conflicts_max": 0,
+      "confirmed_mean": 546,
+      "beds_double_booked_mean": 0,
+      "unresolved_total": 0,
+      "server_errors_total": 0,
+      "hold_ms_median_of_medians": 3630,
+      "hold_ms_p95_median": 6526,
+      "lock_ms_median": null,
+      "lock_ms_p95": null,
+      "wall_s_max": 19.172233799938112,
+      "connection_retries_mean": 0
+    },
+    "listing|cas|4": {
+      "workload": "listing",
+      "mode": "cas",
+      "processes": 4,
+      "reps": 5,
+      "conflicts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "conflicts_mean": 0,
+      "conflicts_min": 0,
+      "conflicts_max": 0,
+      "confirmed_mean": 546,
+      "beds_double_booked_mean": 0,
+      "unresolved_total": 0,
+      "server_errors_total": 0,
+      "hold_ms_median_of_medians": 3685.5,
+      "hold_ms_p95_median": 6533.75,
+      "lock_ms_median": null,
+      "lock_ms_p95": null,
+      "wall_s_max": 17.883263300172985,
+      "connection_retries_mean": 0
+    },
+    "listing|unique|4": {
+      "workload": "listing",
+      "mode": "unique",
+      "processes": 4,
+      "reps": 5,
+      "conflicts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "conflicts_mean": 0,
+      "conflicts_min": 0,
+      "conflicts_max": 0,
+      "confirmed_mean": 546,
+      "beds_double_booked_mean": 0,
+      "unresolved_total": 0,
+      "server_errors_total": 0,
+      "hold_ms_median_of_medians": 3384.5,
+      "hold_ms_p95_median": 5623.5,
+      "lock_ms_median": null,
+      "lock_ms_p95": null,
+      "wall_s_max": 18.231690800283104,
+      "connection_retries_mean": 20.8
+    },
+    "listing|redis_cas|4": {
+      "workload": "listing",
+      "mode": "redis_cas",
+      "processes": 4,
+      "reps": 5,
+      "conflicts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "conflicts_mean": 0,
+      "conflicts_min": 0,
+      "conflicts_max": 0,
+      "confirmed_mean": 546,
+      "beds_double_booked_mean": 0,
+      "unresolved_total": 0,
+      "server_errors_total": 0,
+      "hold_ms_median_of_medians": 6717,
+      "hold_ms_p95_median": 10904,
+      "lock_ms_median": 0.2558997366577387,
+      "lock_ms_p95": 256.45402492955327,
+      "wall_s_max": 18.578560199588537,
+      "connection_retries_mean": 39.8
+    },
+    "hot|none|1": {
+      "workload": "hot",
+      "mode": "none",
+      "processes": 1,
+      "reps": 5,
+      "conflicts": [
+        38,
+        25,
+        9,
+        32,
+        34
+      ],
+      "conflicts_mean": 27.6,
+      "conflicts_min": 9,
+      "conflicts_max": 38,
+      "confirmed_mean": 47.6,
+      "beds_double_booked_mean": 13.2,
+      "unresolved_total": 0,
+      "server_errors_total": 0,
+      "hold_ms_median_of_medians": 419.5,
+      "hold_ms_p95_median": 1818.3999999999996,
+      "lock_ms_median": null,
+      "lock_ms_p95": null,
+      "wall_s_max": 3.6590247000567615,
+      "connection_retries_mean": 2576.8
+    },
+    "hot|local|1": {
+      "workload": "hot",
+      "mode": "local",
+      "processes": 1,
+      "reps": 5,
+      "conflicts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "conflicts_mean": 0,
+      "conflicts_min": 0,
+      "conflicts_max": 0,
+      "confirmed_mean": 20,
+      "beds_double_booked_mean": 0,
+      "unresolved_total": 0,
+      "server_errors_total": 0,
+      "hold_ms_median_of_medians": 425,
+      "hold_ms_p95_median": 983.1500000000001,
+      "lock_ms_median": 0.001550186425447464,
+      "lock_ms_p95": 0.0021998072043061256,
+      "wall_s_max": 3.0615999000146985,
+      "connection_retries_mean": 2030.6
+    },
+    "hot|none|4": {
+      "workload": "hot",
+      "mode": "none",
+      "processes": 4,
+      "reps": 5,
+      "conflicts": [
+        133,
+        137,
+        126,
+        144,
+        153
+      ],
+      "conflicts_mean": 138.6,
+      "conflicts_min": 126,
+      "conflicts_max": 153,
+      "confirmed_mean": 158.6,
+      "beds_double_booked_mean": 17.2,
+      "unresolved_total": 0,
+      "server_errors_total": 0,
+      "hold_ms_median_of_medians": 2178,
+      "hold_ms_p95_median": 5730.75,
+      "lock_ms_median": null,
+      "lock_ms_p95": null,
+      "wall_s_max": 10.049205100163817,
+      "connection_retries_mean": 18.2
+    },
+    "hot|local|4": {
+      "workload": "hot",
+      "mode": "local",
+      "processes": 4,
+      "reps": 5,
+      "conflicts": [
+        28,
+        34,
+        35,
+        45,
+        37
+      ],
+      "conflicts_mean": 35.8,
+      "conflicts_min": 28,
+      "conflicts_max": 45,
+      "confirmed_mean": 55.8,
+      "beds_double_booked_mean": 15.2,
+      "unresolved_total": 0,
+      "server_errors_total": 0,
+      "hold_ms_median_of_medians": 1090,
+      "hold_ms_p95_median": 2233.5999999999995,
+      "lock_ms_median": 0.001900363713502884,
+      "lock_ms_p95": 0.0030999071896076202,
+      "wall_s_max": 4.84270289959386,
+      "connection_retries_mean": 25.6
+    },
+    "hot|redis|4": {
+      "workload": "hot",
+      "mode": "redis",
+      "processes": 4,
+      "reps": 5,
+      "conflicts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "conflicts_mean": 0,
+      "conflicts_min": 0,
+      "conflicts_max": 0,
+      "confirmed_mean": 20,
+      "beds_double_booked_mean": 0,
+      "unresolved_total": 0,
+      "server_errors_total": 0,
+      "hold_ms_median_of_medians": 640.5,
+      "hold_ms_p95_median": 1447.3000000000002,
+      "lock_ms_median": 191.00284995511174,
+      "lock_ms_p95": 196.99965028557926,
+      "wall_s_max": 3.370155199896544,
+      "connection_retries_mean": 28
+    },
+    "hot|redis_ttl60|4": {
+      "workload": "hot",
+      "mode": "redis_ttl60",
+      "processes": 4,
+      "reps": 5,
+      "conflicts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "conflicts_mean": 0,
+      "conflicts_min": 0,
+      "conflicts_max": 0,
+      "confirmed_mean": 20,
+      "beds_double_booked_mean": 0,
+      "unresolved_total": 0,
+      "server_errors_total": 0,
+      "hold_ms_median_of_medians": 680,
+      "hold_ms_p95_median": 1516.4000000000003,
+      "lock_ms_median": 164.10499997437,
+      "lock_ms_p95": 276.34551010560244,
+      "wall_s_max": 3.0456220996566117,
+      "connection_retries_mean": 0
+    },
+    "hot|tx|4": {
+      "workload": "hot",
+      "mode": "tx",
+      "processes": 4,
+      "reps": 5,
+      "conflicts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "conflicts_mean": 0,
+      "conflicts_min": 0,
+      "conflicts_max": 0,
+      "confirmed_mean": 20,
+      "beds_double_booked_mean": 0,
+      "unresolved_total": 0,
+      "server_errors_total": 0,
+      "hold_ms_median_of_medians": 436,
+      "hold_ms_p95_median": 547.9,
+      "lock_ms_median": null,
+      "lock_ms_p95": null,
+      "wall_s_max": 10.616114299744368,
+      "connection_retries_mean": 18.6
+    },
+    "hot|cas|4": {
+      "workload": "hot",
+      "mode": "cas",
+      "processes": 4,
+      "reps": 5,
+      "conflicts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "conflicts_mean": 0,
+      "conflicts_min": 0,
+      "conflicts_max": 0,
+      "confirmed_mean": 20,
+      "beds_double_booked_mean": 0,
+      "unresolved_total": 0,
+      "server_errors_total": 0,
+      "hold_ms_median_of_medians": 462.5,
+      "hold_ms_p95_median": 987.35,
+      "lock_ms_median": null,
+      "lock_ms_p95": null,
+      "wall_s_max": 14.486316199880093,
+      "connection_retries_mean": 16.2
+    },
+    "hot|unique|4": {
+      "workload": "hot",
+      "mode": "unique",
+      "processes": 4,
+      "reps": 5,
+      "conflicts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "conflicts_mean": 0,
+      "conflicts_min": 0,
+      "conflicts_max": 0,
+      "confirmed_mean": 20,
+      "beds_double_booked_mean": 0,
+      "unresolved_total": 0,
+      "server_errors_total": 0,
+      "hold_ms_median_of_medians": 276,
+      "hold_ms_p95_median": 431.35,
+      "lock_ms_median": null,
+      "lock_ms_p95": null,
+      "wall_s_max": 11.042321300134063,
+      "connection_retries_mean": 1.6
+    },
+    "hot|redis_cas|4": {
+      "workload": "hot",
+      "mode": "redis_cas",
+      "processes": 4,
+      "reps": 5,
+      "conflicts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "conflicts_mean": 0,
+      "conflicts_min": 0,
+      "conflicts_max": 0,
+      "confirmed_mean": 20,
+      "beds_double_booked_mean": 0,
+      "unresolved_total": 0,
+      "server_errors_total": 0,
+      "hold_ms_median_of_medians": 765.5,
+      "hold_ms_p95_median": 3051.2,
+      "lock_ms_median": 155.62110021710396,
+      "lock_ms_p95": 195.4478100175038,
+      "wall_s_max": 4.829775699879974,
+      "connection_retries_mean": 41.2
+    }
+  },
+  "load": {
+    "1000": {
+      "reqs": 60929.666666666664,
+      "rps": 683.7091327598424,
+      "med": 518.9301666666667,
+      "p95": 3241.2569533333303,
+      "p99": 6653.254121999995,
+      "failed": 0.00012576412682062147,
+      "reps": 3,
+      "rps_min": 660.7391709880498,
+      "rps_max": 698.066711289657
+    },
+    "100": {
+      "reqs": 57005.333333333336,
+      "rps": 703.7859968016336,
+      "med": 3.36275,
+      "p95": 22.12929166666663,
+      "p99": 342.55868799999695,
+      "failed": 0,
+      "reps": 3,
+      "rps_min": 685.8318060961332,
+      "rps_max": 727.4059016186724
+    },
+    "500": {
+      "reqs": 63438,
+      "rps": 698.1228784471216,
+      "med": 126.6958,
+      "p95": 1477.9041766666658,
+      "p99": 5128.987324666656,
+      "failed": 0.00020130254186758205,
+      "reps": 3,
+      "rps_min": 664.0058728418389,
+      "rps_max": 723.3817621371024
+    }
+  },
+  "concurrency_host": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.7",
+    "cpu": "AMD Ryzen 9 5900HX with Radeon Graphics",
+    "cores": "8",
+    "threads": "16",
+    "ram_gb": "15.4",
+    "pool_hospitals": 8,
+    "pool_free_beds": 546,
+    "hot_beds": 20,
+    "patients": 1000
+  },
+  "load_config": {
+    "reps": 3,
+    "duration": "60s",
+    "think_mean_s": "0.1",
+    "server_processes": 4,
+    "lock_mode": "redis_cas",
+    "llm": "off",
+    "hospitals": 61,
+    "patients": 2000,
+    "free_beds": 3178,
+    "client_and_server_on_same_host": true
+  },
+  "recovery": {
+    "hospital": "Indiana University Health",
+    "abandoned": {
+      "ttl_s": 15,
+      "cleanup_interval_s": 1.0,
+      "n_beds": 200,
+      "holds_taken": 200,
+      "second_lock_during_hold_status": 409,
+      "beds_recovered": 200,
+      "delay_after_expiry_s_min": 0.040257930755615234,
+      "delay_after_expiry_s_median": 0.5158252716064453,
+      "delay_after_expiry_s_max": 1.364206075668335,
+      "released_before_expiry": 0,
+      "stale_confirm_status": {
+        "409": 200
+      },
+      "relocked": 200,
+      "confirmed_rows": 0,
+      "expired_rows": 200
+    },
+    "expiry_race": {
+      "n": 600,
+      "confirm_200": 249,
+      "confirm_409": 351,
+      "db_confirmed": 249,
+      "db_expired": 351,
+      "inconsistent_confirmed": 0,
+      "inconsistent_expired": 0,
+      "ok_after_expiry": 0,
+      "reps": 3,
+      "unresolved": 0
+    },
+    "redis_failure": [
+      {
+        "mode": "redis",
+        "rep": 1,
+        "status": {
+          "409": 858,
+          "201": 142
+        },
+        "lock_backends": {
+          "local-fallback": 142
+        },
+        "confirmed": 142,
+        "distinct_beds": 100,
+        "conflicting_confirmations": 42
+      },
+      {
+        "mode": "redis",
+        "rep": 2,
+        "status": {
+          "409": 845,
+          "201": 155
+        },
+        "lock_backends": {
+          "local-fallback": 155
+        },
+        "confirmed": 155,
+        "distinct_beds": 100,
+        "conflicting_confirmations": 55
+      },
+      {
+        "mode": "redis",
+        "rep": 3,
+        "status": {
+          "409": 858,
+          "201": 142
+        },
+        "lock_backends": {
+          "local-fallback": 142
+        },
+        "confirmed": 142,
+        "distinct_beds": 100,
+        "conflicting_confirmations": 42
+      },
+      {
+        "mode": "redis_cas",
+        "rep": 1,
+        "status": {
+          "409": 900,
+          "201": 100
+        },
+        "lock_backends": {
+          "local-fallback": 100
+        },
+        "confirmed": 100,
+        "distinct_beds": 100,
+        "conflicting_confirmations": 0
+      },
+      {
+        "mode": "redis_cas",
+        "rep": 2,
+        "status": {
+          "201": 100,
+          "409": 900
+        },
+        "lock_backends": {
+          "local-fallback": 100
+        },
+        "confirmed": 100,
+        "distinct_beds": 100,
+        "conflicting_confirmations": 0
+      },
+      {
+        "mode": "redis_cas",
+        "rep": 3,
+        "status": {
+          "409": 900,
+          "201": 100
+        },
+        "lock_backends": {
+          "local-fallback": 100
+        },
+        "confirmed": 100,
+        "distinct_beds": 100,
+        "conflicting_confirmations": 0
+      }
+    ]
+  },
+  "events": {
+    "configs": [
+      {
+        "name": "memory_1w",
+        "workers": 1,
+        "durability": "direct",
+        "fanout": "memory",
+        "http_ok": {
+          "bed": 500,
+          "rx": 200
+        },
+        "runs": {
+          "bed": 500,
+          "rx": 200
+        },
+        "ws_received": {
+          "bed": 500,
+          "rx_created": 200,
+          "rx_sourced": 200
+        },
+        "e2e_ms": {
+          "bed": {
+            "median": 2131.628155708313,
+            "p95": 2555.5822610855103
+          },
+          "rx_created": {
+            "median": 2008.046269416809,
+            "p95": 2516.1678671836853
+          },
+          "rx_sourced": {
+            "median": 2543.460249900818,
+            "p95": 3531.3665866851807
+          }
+        },
+        "consumer_latency_ms": {
+          "PRESCRIPTION_CREATED->medicine-sourcing": {
+            "n": 200,
+            "median": 1990.5316829681396,
+            "p95": 2502.9903888702393
+          },
+          "PRESCRIPTION_CREATED->notifications": {
+            "n": 200,
+            "median": 1990.5316829681396,
+            "p95": 2502.9903888702393
+          },
+          "MEDICINE_SOURCED->notifications": {
+            "n": 200,
+            "median": 533.3136320114136,
+            "p95": 1021.9778776168823
+          },
+          "BED_LOCKED->notifications": {
+            "n": 500,
+            "median": 2068.9514875411987,
+            "p95": 2499.4317054748535
+          }
+        },
+        "receipts": 1100,
+        "failures": 0,
+        "notifications": 1100,
+        "sourcing_orders": 200,
+        "sourcing_reserved": 200,
+        "prescriptions": 200,
+        "holds": 500,
+        "outbox_rows": 0,
+        "outbox_undelivered": 0
+      },
+      {
+        "name": "memory_4w",
+        "workers": 4,
+        "durability": "direct",
+        "fanout": "memory",
+        "http_ok": {
+          "bed": 500,
+          "rx": 200
+        },
+        "runs": {
+          "bed": 500,
+          "rx": 200
+        },
+        "ws_received": {
+          "bed": 128,
+          "rx_created": 51,
+          "rx_sourced": 51
+        },
+        "e2e_ms": {
+          "bed": {
+            "median": 1842.5408601760864,
+            "p95": 3592.894434928894
+          },
+          "rx_created": {
+            "median": 1953.8311958312988,
+            "p95": 3911.527991294861
+          },
+          "rx_sourced": {
+            "median": 2036.0808372497559,
+            "p95": 4107.7786684036255
+          }
+        },
+        "consumer_latency_ms": {
+          "BED_LOCKED->notifications": {
+            "n": 500,
+            "median": 1767.1270370483398,
+            "p95": 3554.356336593628
+          },
+          "PRESCRIPTION_CREATED->medicine-sourcing": {
+            "n": 200,
+            "median": 1771.6522216796875,
+            "p95": 3805.4407119750977
+          },
+          "PRESCRIPTION_CREATED->notifications": {
+            "n": 200,
+            "median": 1771.6522216796875,
+            "p95": 3805.4407119750977
+          },
+          "MEDICINE_SOURCED->notifications": {
+            "n": 200,
+            "median": 102.63395309448242,
+            "p95": 195.20865678787231
+          }
+        },
+        "receipts": 1100,
+        "failures": 0,
+        "notifications": 1100,
+        "sourcing_orders": 200,
+        "sourcing_reserved": 200,
+        "prescriptions": 200,
+        "holds": 500,
+        "outbox_rows": 0,
+        "outbox_undelivered": 0
+      },
+      {
+        "name": "outbox_redis_4w",
+        "workers": 4,
+        "durability": "outbox",
+        "fanout": "redis",
+        "http_ok": {
+          "bed": 500,
+          "rx": 200
+        },
+        "runs": {
+          "bed": 500,
+          "rx": 200
+        },
+        "ws_received": {
+          "bed": 500,
+          "rx_created": 200,
+          "rx_sourced": 200
+        },
+        "e2e_ms": {
+          "bed": {
+            "median": 3062.5613927841187,
+            "p95": 3587.5168442726135
+          },
+          "rx_created": {
+            "median": 3080.890893936157,
+            "p95": 3474.6249079704285
+          },
+          "rx_sourced": {
+            "median": 3392.28093624115,
+            "p95": 4260.067391395569
+          }
+        },
+        "consumer_latency_ms": {
+          "BED_LOCKED->notifications": {
+            "n": 500,
+            "median": 1069.817066192627,
+            "p95": 1562.5516414642334
+          },
+          "PRESCRIPTION_CREATED->medicine-sourcing": {
+            "n": 200,
+            "median": 1075.5598545074463,
+            "p95": 1557.2263717651367
+          },
+          "PRESCRIPTION_CREATED->notifications": {
+            "n": 200,
+            "median": 1075.5598545074463,
+            "p95": 1557.2263717651367
+          },
+          "MEDICINE_SOURCED->notifications": {
+            "n": 200,
+            "median": 44.036269187927246,
+            "p95": 438.21070194244385
+          }
+        },
+        "receipts": 1100,
+        "failures": 0,
+        "notifications": 1100,
+        "sourcing_orders": 200,
+        "sourcing_reserved": 200,
+        "prescriptions": 200,
+        "holds": 500,
+        "outbox_rows": 900,
+        "outbox_undelivered": 0
+      }
+    ],
+    "crash": [
+      {
+        "durability": "direct",
+        "rep": 1,
+        "holds_committed": 34,
+        "delivered_before_crash": 0,
+        "delivered_after_restart": 0,
+        "lost": 34,
+        "duplicate_receipts": 0,
+        "client_errors_at_crash": 283
+      },
+      {
+        "durability": "direct",
+        "rep": 2,
+        "holds_committed": 25,
+        "delivered_before_crash": 2,
+        "delivered_after_restart": 2,
+        "lost": 23,
+        "duplicate_receipts": 0,
+        "client_errors_at_crash": 287
+      },
+      {
+        "durability": "direct",
+        "rep": 3,
+        "holds_committed": 41,
+        "delivered_before_crash": 41,
+        "delivered_after_restart": 41,
+        "lost": 0,
+        "duplicate_receipts": 0,
+        "client_errors_at_crash": 279
+      },
+      {
+        "durability": "direct",
+        "rep": 4,
+        "holds_committed": 38,
+        "delivered_before_crash": 1,
+        "delivered_after_restart": 1,
+        "lost": 37,
+        "duplicate_receipts": 0,
+        "client_errors_at_crash": 280
+      },
+      {
+        "durability": "direct",
+        "rep": 5,
+        "holds_committed": 44,
+        "delivered_before_crash": 2,
+        "delivered_after_restart": 2,
+        "lost": 42,
+        "duplicate_receipts": 0,
+        "client_errors_at_crash": 277
+      },
+      {
+        "durability": "outbox",
+        "rep": 1,
+        "holds_committed": 41,
+        "delivered_before_crash": 1,
+        "delivered_after_restart": 41,
+        "lost": 0,
+        "duplicate_receipts": 0,
+        "client_errors_at_crash": 274
+      },
+      {
+        "durability": "outbox",
+        "rep": 2,
+        "holds_committed": 43,
+        "delivered_before_crash": 1,
+        "delivered_after_restart": 43,
+        "lost": 0,
+        "duplicate_receipts": 0,
+        "client_errors_at_crash": 272
+      },
+      {
+        "durability": "outbox",
+        "rep": 3,
+        "holds_committed": 34,
+        "delivered_before_crash": 0,
+        "delivered_after_restart": 34,
+        "lost": 0,
+        "duplicate_receipts": 0,
+        "client_errors_at_crash": 285
+      },
+      {
+        "durability": "outbox",
+        "rep": 4,
+        "holds_committed": 31,
+        "delivered_before_crash": 1,
+        "delivered_after_restart": 31,
+        "lost": 0,
+        "duplicate_receipts": 0,
+        "client_errors_at_crash": 284
+      },
+      {
+        "durability": "outbox",
+        "rep": 5,
+        "holds_committed": 34,
+        "delivered_before_crash": 1,
+        "delivered_after_restart": 34,
+        "lost": 0,
+        "duplicate_receipts": 0,
+        "client_errors_at_crash": 282
+      }
+    ],
+    "fault_isolation": {
+      "http_success": {
+        "lock": 10,
+        "confirm": 10,
+        "rx": 10
+      },
+      "consumer_failures_recorded": 40,
+      "sourcing_orders": 10,
+      "notifications": 0,
+      "n": 10
+    }
+  },
+  "security": {
+    "groups": {
+      "cross_tenant": {
+        "attempts": 880,
+        "passed": 880
+      },
+      "cross_tenant_control": {
+        "attempts": 22,
+        "passed": 22
+      },
+      "rbac": {
+        "attempts": 1500,
+        "passed": 1500
+      },
+      "rbac_control": {
+        "attempts": 45,
+        "passed": 45
+      },
+      "patient_records": {
+        "attempts": 320,
+        "passed": 320
+      },
+      "patient_records_control": {
+        "attempts": 280,
+        "passed": 280
+      },
+      "authentication": {
+        "attempts": 18,
+        "passed": 18
+      },
+      "authentication_control": {
+        "attempts": 1,
+        "passed": 1
+      },
+      "indirect": {
+        "attempts": 8,
+        "passed": 8
+      },
+      "indirect_control": {
+        "attempts": 1,
+        "passed": 1
+      }
+    },
+    "failures": [],
+    "coverage": {
+      "routes_total": 59,
+      "routes_tested": 47,
+      "exempt_with_reason": 18,
+      "untested": [],
+      "exempt": {
+        "GET /api/me": "own identity; exercised in authentication tests",
+        "GET /api/tenants": "public hospital directory for signed-in users",
+        "GET /api/tenants/{tenant_id}/doctors": "public directory of doctor names",
+        "GET /api/tenants/{tenant_id}/wards": "public capacity information",
+        "GET /api/tenants/{tenant_id}/beds": "public capacity information",
+        "GET /api/tenants/{tenant_id}/availability": "public capacity information",
+        "GET /api/bookings/mine": "filtered to the caller's id",
+        "GET /api/appointments/mine": "filtered to the caller's id",
+        "GET /api/reports/mine": "filtered to the caller's id",
+        "GET /api/review-queue": "filtered to the caller's tenant in the query; verified below",
+        "GET /api/notifications": "filtered to the caller's id",
+        "POST /api/notifications/{notification_id}/read": "owner check; verified below",
+        "GET /api/insurance/claims/mine": "filtered to the caller's id",
+        "POST /api/insurance/policies": "creates for the caller only",
+        "POST /api/appointments/{appointment_id}/cancel": "verified below",
+        "GET /fhir/metadata": "public capability statement",
+        "GET /fhir/Appointment/{resource_id}": "same check as the other FHIR routes; verified below",
+        "GET /fhir/Observation/{resource_id}": "same check as the other FHIR routes; verified below"
+      }
+    },
+    "denials_audited": 2381,
+    "transport_retries": 0,
+    "cross_tenant_ops": {
+      "read tenant config": {
+        "attempts": 40,
+        "blocked": 40
+      },
+      "write tenant config": {
+        "attempts": 40,
+        "blocked": 40
+      },
+      "create staff": {
+        "attempts": 40,
+        "blocked": 40
+      },
+      "list staff": {
+        "attempts": 40,
+        "blocked": 40
+      },
+      "add care relationship": {
+        "attempts": 40,
+        "blocked": 40
+      },
+      "list hospital's patients": {
+        "attempts": 40,
+        "blocked": 40
+      },
+      "read audit log": {
+        "attempts": 40,
+        "blocked": 40
+      },
+      "create ward": {
+        "attempts": 40,
+        "blocked": 40
+      },
+      "add bed": {
+        "attempts": 40,
+        "blocked": 40
+      },
+      "change bed status": {
+        "attempts": 40,
+        "blocked": 40
+      },
+      "lock bed for a patient": {
+        "attempts": 40,
+        "blocked": 40
+      },
+      "confirm another hospital's hold": {
+        "attempts": 40,
+        "blocked": 40
+      },
+      "cancel another hospital's hold": {
+        "attempts": 40,
+        "blocked": 40
+      },
+      "release another hospital's booking": {
+        "attempts": 40,
+        "blocked": 40
+      },
+      "list bookings": {
+        "attempts": 40,
+        "blocked": 40
+      },
+      "list appointments": {
+        "attempts": 40,
+        "blocked": 40
+      },
+      "read inventory": {
+        "attempts": 40,
+        "blocked": 40
+      },
+      "add inventory": {
+        "attempts": 40,
+        "blocked": 40
+      },
+      "change stock": {
+        "attempts": 40,
+        "blocked": 40
+      },
+      "list sourcing orders": {
+        "attempts": 40,
+        "blocked": 40
+      },
+      "list claims": {
+        "attempts": 40,
+        "blocked": 40
+      },
+      "decide claim": {
+        "attempts": 40,
+        "blocked": 40
+      }
+    },
+    "n_pairs": 40,
+    "rbac_status_codes": {
+      "403": 1500
+    }
+  }
+}

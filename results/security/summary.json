@@ -1,0 +1,167 @@
+{
+  "groups": {
+    "cross_tenant": {
+      "attempts": 880,
+      "passed": 880
+    },
+    "cross_tenant_control": {
+      "attempts": 22,
+      "passed": 22
+    },
+    "rbac": {
+      "attempts": 1500,
+      "passed": 1500
+    },
+    "rbac_control": {
+      "attempts": 45,
+      "passed": 45
+    },
+    "patient_records": {
+      "attempts": 320,
+      "passed": 320
+    },
+    "patient_records_control": {
+      "attempts": 280,
+      "passed": 280
+    },
+    "authentication": {
+      "attempts": 18,
+      "passed": 18
+    },
+    "authentication_control": {
+      "attempts": 1,
+      "passed": 1
+    },
+    "indirect": {
+      "attempts": 8,
+      "passed": 8
+    },
+    "indirect_control": {
+      "attempts": 1,
+      "passed": 1
+    }
+  },
+  "failures": [],
+  "coverage": {
+    "routes_total": 59,
+    "routes_tested": 47,
+    "exempt_with_reason": 18,
+    "untested": [],
+    "exempt": {
+      "GET /api/me": "own identity; exercised in authentication tests",
+      "GET /api/tenants": "public hospital directory for signed-in users",
+      "GET /api/tenants/{tenant_id}/doctors": "public directory of doctor names",
+      "GET /api/tenants/{tenant_id}/wards": "public capacity information",
+      "GET /api/tenants/{tenant_id}/beds": "public capacity information",
+      "GET /api/tenants/{tenant_id}/availability": "public capacity information",
+      "GET /api/bookings/mine": "filtered to the caller's id",
+      "GET /api/appointments/mine": "filtered to the caller's id",
+      "GET /api/reports/mine": "filtered to the caller's id",
+      "GET /api/review-queue": "filtered to the caller's tenant in the query; verified below",
+      "GET /api/notifications": "filtered to the caller's id",
+      "POST /api/notifications/{notification_id}/read": "owner check; verified below",
+      "GET /api/insurance/claims/mine": "filtered to the caller's id",
+      "POST /api/insurance/policies": "creates for the caller only",
+      "POST /api/appointments/{appointment_id}/cancel": "verified below",
+      "GET /fhir/metadata": "public capability statement",
+      "GET /fhir/Appointment/{resource_id}": "same check as the other FHIR routes; verified below",
+      "GET /fhir/Observation/{resource_id}": "same check as the other FHIR routes; verified below"
+    }
+  },
+  "denials_audited": 2381,
+  "transport_retries": 0,
+  "cross_tenant_ops": {
+    "read tenant config": {
+      "attempts": 40,
+      "blocked": 40
+    },
+    "write tenant config": {
+      "attempts": 40,
+      "blocked": 40
+    },
+    "create staff": {
+      "attempts": 40,
+      "blocked": 40
+    },
+    "list staff": {
+      "attempts": 40,
+      "blocked": 40
+    },
+    "add care relationship": {
+      "attempts": 40,
+      "blocked": 40
+    },
+    "list hospital's patients": {
+      "attempts": 40,
+      "blocked": 40
+    },
+    "read audit log": {
+      "attempts": 40,
+      "blocked": 40
+    },
+    "create ward": {
+      "attempts": 40,
+      "blocked": 40
+    },
+    "add bed": {
+      "attempts": 40,
+      "blocked": 40
+    },
+    "change bed status": {
+      "attempts": 40,
+      "blocked": 40
+    },
+    "lock bed for a patient": {
+      "attempts": 40,
+      "blocked": 40
+    },
+    "confirm another hospital's hold": {
+      "attempts": 40,
+      "blocked": 40
+    },
+    "cancel another hospital's hold": {
+      "attempts": 40,
+      "blocked": 40
+    },
+    "release another hospital's booking": {
+      "attempts": 40,
+      "blocked": 40
+    },
+    "list bookings": {
+      "attempts": 40,
+      "blocked": 40
+    },
+    "list appointments": {
+      "attempts": 40,
+      "blocked": 40
+    },
+    "read inventory": {
+      "attempts": 40,
+      "blocked": 40
+    },
+    "add inventory": {
+      "attempts": 40,
+      "blocked": 40
+    },
+    "change stock": {
+      "attempts": 40,
+      "blocked": 40
+    },
+    "list sourcing orders": {
+      "attempts": 40,
+      "blocked": 40
+    },
+    "list claims": {
+      "attempts": 40,
+      "blocked": 40
+    },
+    "decide claim": {
+      "attempts": 40,
+      "blocked": 40
+    }
+  },
+  "n_pairs": 40,
+  "rbac_status_codes": {
+    "403": 1500
+  }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "uid": "K0193",
+    "text": "CHIEF COMPLAINT: hand tingling sense\nPATIENT: 18 years old, female\nARRIVAL: private car; non-injury presentation\nMENTAL STATUS: alert\nPAIN: yes, numeric rating 2/10\nVITAL SIGNS: BP 194/101 mmHg, HR 79/min, RR 18/min, temperature 36.8 C, SpO2 not recorded",
+    "category": "routine"
+  },
+  {
+    "uid": "K1159",
+    "text": "CHIEF COMPLAINT: cold\nPATIENT: 78 years old, male\nARRIVAL: private car; non-injury presentation\nMENTAL STATUS: alert\nPAIN: no\nVITAL SIGNS: BP 197/102 mmHg, HR 95/min, RR 20/min, temperature 37.3 C, SpO2 not recorded",
+    "category": "routine"
+  },
+  {
+    "uid": "K0936",
+    "text": "CHIEF COMPLAINT: skin defect\nPATIENT: 44 years old, female\nARRIVAL: private car; injury presentation\nMENTAL STATUS: alert\nPAIN: no\nVITAL SIGNS: BP 162/76 mmHg, HR 102/min, RR 20/min, temperature 36 C, SpO2 not recorded",
+    "category": "low"
+  },
+  {
+    "uid": "K0547",
+    "text": "CHIEF COMPLAINT: diarrhea\nPATIENT: 76.1 years old, female\nARRIVAL: private car; non-injury presentation\nMENTAL STATUS: alert\nPAIN: yes, numeric rating 4/10\nVITAL SIGNS: BP 100/60 mmHg, HR 78/min, RR 20/min, temperature 36.6 C, SpO2 100%",
+    "category": "low"
+  },
+  {
+    "uid": "K0640",
+    "text": "CHIEF COMPLAINT: abd pain\nPATIENT: 63 years old, female\nARRIVAL: private car; non-injury presentation\nMENTAL STATUS: alert\nPAIN: yes, numeric rating 5/10\nVITAL SIGNS: BP 141/76 mmHg, HR 79/min, RR 18/min, temperature 36.7 C, SpO2 not recorded",
+    "category": "moderate"
+  },
+  {
+    "uid": "K0473",
+    "text": "CHIEF COMPLAINT: abd pain\nPATIENT: 25 years old, female\nARRIVAL: public ambulance (119); non-injury presentation\nMENTAL STATUS: alert\nPAIN: yes, numeric rating 4/10\nVITAL SIGNS: BP 109/63 mmHg, HR 62/min, RR 18/min, temperature 36.7 C, SpO2 not recorded",
+    "category": "moderate"
+  },
+  {
+    "uid": "K0163",
+    "text": "CHIEF COMPLAINT: hematemesis\nPATIENT: 77.5 years old, female\nARRIVAL: private car; non-injury presentation\nMENTAL STATUS: alert\nPAIN: no\nVITAL SIGNS: BP 80/40 mmHg, HR 100/min, RR 20/min, temperature 36.4 C, SpO2 98%",
+    "category": "high"
+  },
+  {
+    "uid": "K0555",
+    "text": "CHIEF COMPLAINT: Left chest pain\nPATIENT: 89.2 years old, female\nARRIVAL: public ambulance (119); non-injury presentation\nMENTAL STATUS: alert\nPAIN: yes, numeric rating 4/10\nVITAL SIGNS: BP 100/60 mmHg, HR 48/min, RR 20/min, temperature 36 C, SpO2 95%",
+    "category": "high"
+  }
+]

@@ -1,0 +1,757 @@
+uid,site,KTAS_expert,KTAS_RN,nurse_pred,label,text
+K0722,local,4,4,1,1,"CHIEF COMPLAINT: pain, facial
+PATIENT: 78 years old, female
+ARRIVAL: public ambulance (119); injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 6/10
+VITAL SIGNS: BP 94/47 mmHg, HR 86/min, RR 18/min, temperature 36.2 C, SpO2 not recorded"
+K1097,local,3,3,2,2,"CHIEF COMPLAINT: rotatory vertigo
+PATIENT: 70 years old, female
+ARRIVAL: walk-in; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 161/96 mmHg, HR 79/min, RR 20/min, temperature 36.9 C, SpO2 not recorded"
+K0936,local,4,4,1,1,"CHIEF COMPLAINT: skin defect
+PATIENT: 44 years old, female
+ARRIVAL: private car; injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 162/76 mmHg, HR 102/min, RR 20/min, temperature 36 C, SpO2 not recorded"
+K0165,regional,1,2,3,3,"CHIEF COMPLAINT: dyspnea
+PATIENT: 80 years old, female
+ARRIVAL: private ambulance; non-injury presentation
+MENTAL STATUS: responds to pain
+PAIN: no
+VITAL SIGNS: BP 100/60 mmHg, HR 100/min, RR not recorded/min, temperature 36.6 C, SpO2 not recorded"
+K0321,regional,4,4,1,1,"CHIEF COMPLAINT: Open Wound
+PATIENT: 43.3 years old, female
+ARRIVAL: private car; injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 3/10
+VITAL SIGNS: BP 130/90 mmHg, HR 72/min, RR 20/min, temperature 36.5 C, SpO2 99%"
+K0505,regional,3,3,2,2,"CHIEF COMPLAINT: diffuse abdominal pain
+PATIENT: 47.9 years old, male
+ARRIVAL: public ambulance (119); non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 4/10
+VITAL SIGNS: BP 110/70 mmHg, HR 110/min, RR 20/min, temperature 36.4 C, SpO2 97%"
+K0551,regional,3,3,2,2,"CHIEF COMPLAINT: Abd. pain
+PATIENT: 81 years old, female
+ARRIVAL: private ambulance; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 4/10
+VITAL SIGNS: BP 100/60 mmHg, HR 110/min, RR 22/min, temperature 37.1 C, SpO2 93%"
+K1035,regional,3,3,2,2,"CHIEF COMPLAINT: dizziness
+PATIENT: 61.9 years old, female
+ARRIVAL: public ambulance (119); non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 100/60 mmHg, HR 68/min, RR 20/min, temperature 36.3 C, SpO2 99%"
+K0232,local,4,4,1,1,"CHIEF COMPLAINT: throat pain
+PATIENT: 16 years old, male
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 3/10
+VITAL SIGNS: BP 161/97 mmHg, HR 90/min, RR 20/min, temperature 39.3 C, SpO2 not recorded"
+K1162,regional,3,3,2,2,"CHIEF COMPLAINT: Lt hemiparesis
+PATIENT: 78.7 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 110/70 mmHg, HR 72/min, RR 20/min, temperature 36 C, SpO2 99%"
+K0231,local,4,4,1,1,"CHIEF COMPLAINT: acute epigastric pain
+PATIENT: 35 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 3/10
+VITAL SIGNS: BP 141/83 mmHg, HR 58/min, RR 16/min, temperature 36.2 C, SpO2 not recorded"
+K0718,regional,2,2,3,3,"CHIEF COMPLAINT: ant. chest pain
+PATIENT: 74.3 years old, male
+ARRIVAL: private ambulance; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 6/10
+VITAL SIGNS: BP 110/60 mmHg, HR 60/min, RR 20/min, temperature 36.6 C, SpO2 96%"
+K0436,local,4,4,1,1,"CHIEF COMPLAINT: abdomen pain
+PATIENT: 80 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 3/10
+VITAL SIGNS: BP 142/80 mmHg, HR 106/min, RR 20/min, temperature 37 C, SpO2 not recorded"
+K0568,local,3,3,2,2,"CHIEF COMPLAINT: abd pain
+PATIENT: 19 years old, male
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 5/10
+VITAL SIGNS: BP 143/74 mmHg, HR 109/min, RR 18/min, temperature 36.7 C, SpO2 not recorded"
+K0733,local,4,4,1,1,"CHIEF COMPLAINT: wrist laceration
+PATIENT: 27 years old, male
+ARRIVAL: private car; injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 7/10
+VITAL SIGNS: BP 182/91 mmHg, HR 93/min, RR 16/min, temperature 36.5 C, SpO2 not recorded"
+K0604,regional,3,3,2,2,"CHIEF COMPLAINT: diffuse abdominal pain
+PATIENT: 42.6 years old, male
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 5/10
+VITAL SIGNS: BP 140/90 mmHg, HR 87/min, RR 20/min, temperature 36 C, SpO2 96%"
+K1231,regional,4,4,1,1,"CHIEF COMPLAINT: headache
+PATIENT: 52.3 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 3/10
+VITAL SIGNS: BP 120/80 mmHg, HR 80/min, RR 20/min, temperature 36.1 C, SpO2 98%"
+K1050,local,3,3,2,2,"CHIEF COMPLAINT: dyspnea
+PATIENT: 65 years old, male
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 206/96 mmHg, HR 102/min, RR 24/min, temperature 36.7 C, SpO2 not recorded"
+K0543,local,4,4,1,1,"CHIEF COMPLAINT: leg swelling, Lt.
+PATIENT: 75 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 4/10
+VITAL SIGNS: BP 143/70 mmHg, HR 101/min, RR 16/min, temperature 37.5 C, SpO2 not recorded"
+K0074,local,3,4,1,2,"CHIEF COMPLAINT: epigastric pain
+PATIENT: 53 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 4/10
+VITAL SIGNS: BP 156/85 mmHg, HR 75/min, RR 20/min, temperature 36.3 C, SpO2 not recorded"
+K0168,regional,2,4,1,3,"CHIEF COMPLAINT: Amnesia
+PATIENT: 56.2 years old, female
+ARRIVAL: public ambulance (119); non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 100/60 mmHg, HR 90/min, RR 20/min, temperature 36.4 C, SpO2 98%"
+K0362,regional,2,2,3,3,"CHIEF COMPLAINT: ant. chest pain
+PATIENT: 57.2 years old, female
+ARRIVAL: public ambulance (119); non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 3/10
+VITAL SIGNS: BP 140/90 mmHg, HR 70/min, RR 20/min, temperature 36.3 C, SpO2 99%"
+K0163,regional,2,3,2,3,"CHIEF COMPLAINT: hematemesis
+PATIENT: 77.5 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 80/40 mmHg, HR 100/min, RR 20/min, temperature 36.4 C, SpO2 98%"
+K1149,regional,3,3,2,2,"CHIEF COMPLAINT: dizziness
+PATIENT: 76.6 years old, male
+ARRIVAL: public ambulance (119); non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 130/80 mmHg, HR 56/min, RR 20/min, temperature 36.2 C, SpO2 20%"
+K1125,local,4,4,1,1,"CHIEF COMPLAINT: dizziness
+PATIENT: 74 years old, male
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 147/74 mmHg, HR 63/min, RR 18/min, temperature 36.3 C, SpO2 not recorded"
+K1252,regional,3,3,2,2,"CHIEF COMPLAINT: dizziness
+PATIENT: 47.8 years old, female
+ARRIVAL: walk-in; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 120/80 mmHg, HR 76/min, RR 20/min, temperature 36.5 C, SpO2 98%"
+K0892,local,3,3,2,2,"CHIEF COMPLAINT: dyspnea
+PATIENT: 34 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 132/77 mmHg, HR 76/min, RR 20/min, temperature 36.6 C, SpO2 not recorded"
+K0530,local,3,3,2,2,"CHIEF COMPLAINT: low abdominal pain
+PATIENT: 64 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 4/10
+VITAL SIGNS: BP 129/87 mmHg, HR 75/min, RR 20/min, temperature 36.8 C, SpO2 not recorded"
+K1159,local,5,5,0,0,"CHIEF COMPLAINT: cold
+PATIENT: 78 years old, male
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 197/102 mmHg, HR 95/min, RR 20/min, temperature 37.3 C, SpO2 not recorded"
+K0539,local,4,4,1,1,"CHIEF COMPLAINT: shoulder pain, Lt
+PATIENT: 68 years old, female
+ARRIVAL: private car; injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 4/10
+VITAL SIGNS: BP 131/52 mmHg, HR 94/min, RR 20/min, temperature 36 C, SpO2 not recorded"
+K0176,regional,3,4,1,2,"CHIEF COMPLAINT: headache
+PATIENT: 29.6 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 4/10
+VITAL SIGNS: BP 120/70 mmHg, HR 95/min, RR 20/min, temperature 36.5 C, SpO2 100%"
+K0469,local,4,4,1,1,"CHIEF COMPLAINT: otalgia, Lt.
+PATIENT: 24 years old, male
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 4/10
+VITAL SIGNS: BP 137/68 mmHg, HR 62/min, RR 18/min, temperature 36.7 C, SpO2 not recorded"
+K0026,local,4,3,2,1,"CHIEF COMPLAINT: face laceration
+PATIENT: 37 years old, male
+ARRIVAL: public ambulance (119); injury presentation
+MENTAL STATUS: responds to voice
+PAIN: yes, numeric rating 5/10
+VITAL SIGNS: BP 118/79 mmHg, HR 76/min, RR 20/min, temperature 36.8 C, SpO2 not recorded"
+K0473,local,3,3,2,2,"CHIEF COMPLAINT: abd pain
+PATIENT: 25 years old, female
+ARRIVAL: public ambulance (119); non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 4/10
+VITAL SIGNS: BP 109/63 mmHg, HR 62/min, RR 18/min, temperature 36.7 C, SpO2 not recorded"
+K1248,regional,4,4,1,1,"CHIEF COMPLAINT: swelling
+PATIENT: 22 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 110/80 mmHg, HR 90/min, RR 20/min, temperature 36.1 C, SpO2 99%"
+K0079,regional,4,5,0,1,"CHIEF COMPLAINT: leg pain left
+PATIENT: 28.9 years old, male
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 4/10
+VITAL SIGNS: BP 110/70 mmHg, HR 110/min, RR 20/min, temperature 36.4 C, SpO2 98%"
+K0290,regional,5,5,0,0,"CHIEF COMPLAINT: ocular pain, Rt.
+PATIENT: 33.9 years old, male
+ARRIVAL: private car; injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 3/10
+VITAL SIGNS: BP 130/80 mmHg, HR 80/min, RR 20/min, temperature 36 C, SpO2 97%"
+K0979,regional,2,2,3,3,"CHIEF COMPLAINT: Abnormality, Visual Acuity
+PATIENT: 52.6 years old, male
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 110/60 mmHg, HR 74/min, RR 20/min, temperature 36.6 C, SpO2 95%"
+K0834,local,5,5,0,0,"CHIEF COMPLAINT: po medication
+PATIENT: 19 years old, male
+ARRIVAL: walk-in; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 117/70 mmHg, HR 72/min, RR 16/min, temperature 36 C, SpO2 not recorded"
+K0640,local,3,3,2,2,"CHIEF COMPLAINT: abd pain
+PATIENT: 63 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 5/10
+VITAL SIGNS: BP 141/76 mmHg, HR 79/min, RR 18/min, temperature 36.7 C, SpO2 not recorded"
+K0710,regional,3,3,2,2,"CHIEF COMPLAINT: headache
+PATIENT: 67.6 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 6/10
+VITAL SIGNS: BP 200/110 mmHg, HR 90/min, RR 20/min, temperature 36.8 C, SpO2 98%"
+K1200,local,3,3,2,2,"CHIEF COMPLAINT: dizziness
+PATIENT: 86 years old, male
+ARRIVAL: public ambulance (119); non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 149/64 mmHg, HR 50/min, RR 16/min, temperature 37.2 C, SpO2 not recorded"
+K0475,regional,4,4,1,1,"CHIEF COMPLAINT: Open Wound
+PATIENT: 26.4 years old, male
+ARRIVAL: private car; injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 4/10
+VITAL SIGNS: BP 120/70 mmHg, HR 80/min, RR 20/min, temperature 36.7 C, SpO2 99%"
+K0249,local,5,5,0,0,"CHIEF COMPLAINT: dysuria
+PATIENT: 23 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 3/10
+VITAL SIGNS: BP 139/67 mmHg, HR 95/min, RR 20/min, temperature 36 C, SpO2 not recorded"
+K0199,local,4,4,1,1,"CHIEF COMPLAINT: HA
+PATIENT: 34 years old, male
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 2/10
+VITAL SIGNS: BP 142/87 mmHg, HR 75/min, RR 16/min, temperature 36.5 C, SpO2 not recorded"
+K0547,regional,4,4,1,1,"CHIEF COMPLAINT: diarrhea
+PATIENT: 76.1 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 4/10
+VITAL SIGNS: BP 100/60 mmHg, HR 78/min, RR 20/min, temperature 36.6 C, SpO2 100%"
+K0099,local,3,4,1,2,"CHIEF COMPLAINT: pain, abdominal
+PATIENT: 66 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 5/10
+VITAL SIGNS: BP 141/74 mmHg, HR 76/min, RR 18/min, temperature 36.5 C, SpO2 not recorded"
+K0483,local,3,3,2,2,"CHIEF COMPLAINT: cough
+PATIENT: 34 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 4/10
+VITAL SIGNS: BP 148/82 mmHg, HR 85/min, RR 20/min, temperature 36.2 C, SpO2 not recorded"
+K1169,regional,2,2,3,3,"CHIEF COMPLAINT: dysarthria
+PATIENT: 79.4 years old, male
+ARRIVAL: public ambulance (119); non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 140/80 mmHg, HR 82/min, RR 20/min, temperature 36.7 C, SpO2 90%"
+K0762,local,4,4,1,1,"CHIEF COMPLAINT: for PEG tube change
+PATIENT: 71 years old, male
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: responds to voice
+PAIN: no
+VITAL SIGNS: BP 119/73 mmHg, HR 89/min, RR 16/min, temperature 36.8 C, SpO2 not recorded"
+K0541,regional,3,3,2,2,"CHIEF COMPLAINT: Abd. pain
+PATIENT: 72 years old, female
+ARRIVAL: public ambulance (119); non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 4/10
+VITAL SIGNS: BP 120/60 mmHg, HR 63/min, RR 20/min, temperature 36.4 C, SpO2 96%"
+K0263,local,5,5,0,0,"CHIEF COMPLAINT: Knee Injury
+PATIENT: 27 years old, male
+ARRIVAL: public ambulance (119); injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 3/10
+VITAL SIGNS: BP 136/79 mmHg, HR 94/min, RR 16/min, temperature 36.2 C, SpO2 not recorded"
+K1229,regional,4,4,1,1,"CHIEF COMPLAINT: Rt. flank pain
+PATIENT: 50.4 years old, male
+ARRIVAL: public ambulance (119); non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 3/10
+VITAL SIGNS: BP 150/100 mmHg, HR 72/min, RR 20/min, temperature 36.3 C, SpO2 98%"
+K0198,local,4,4,1,1,"CHIEF COMPLAINT: head trauma
+PATIENT: 29 years old, female
+ARRIVAL: private car; injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 2/10
+VITAL SIGNS: BP 151/95 mmHg, HR 80/min, RR 18/min, temperature 36.6 C, SpO2 not recorded"
+K0149,regional,3,5,0,2,"CHIEF COMPLAINT: general weakness
+PATIENT: 56.8 years old, male
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 120/80 mmHg, HR 74/min, RR 20/min, temperature 36.3 C, SpO2 97%"
+K0990,local,3,3,2,2,"CHIEF COMPLAINT: dysarthria
+PATIENT: 54 years old, male
+ARRIVAL: public ambulance (119); injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 169/110 mmHg, HR 100/min, RR 20/min, temperature 36.9 C, SpO2 not recorded"
+K1242,regional,4,4,1,1,"CHIEF COMPLAINT: ocular pain, both
+PATIENT: 77.5 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 4/10
+VITAL SIGNS: BP 130/80 mmHg, HR 96/min, RR 20/min, temperature 36.4 C, SpO2 98%"
+K0533,local,3,3,2,2,"CHIEF COMPLAINT: hypertension
+PATIENT: 65 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 4/10
+VITAL SIGNS: BP 204/109 mmHg, HR 65/min, RR 16/min, temperature 36.3 C, SpO2 not recorded"
+K1031,local,4,4,1,1,"CHIEF COMPLAINT: PTBD malfunction
+PATIENT: 61 years old, male
+ARRIVAL: walk-in; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 101/73 mmHg, HR 93/min, RR 16/min, temperature 36.4 C, SpO2 not recorded"
+K0193,local,5,5,0,0,"CHIEF COMPLAINT: hand tingling sense
+PATIENT: 18 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 2/10
+VITAL SIGNS: BP 194/101 mmHg, HR 79/min, RR 18/min, temperature 36.8 C, SpO2 not recorded"
+K0787,local,4,4,1,1,"CHIEF COMPLAINT: vomiting
+PATIENT: 68 years old, female
+ARRIVAL: public ambulance (119); non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 147/69 mmHg, HR 66/min, RR 20/min, temperature 37.3 C, SpO2 not recorded"
+K0804,local,3,3,2,2,"CHIEF COMPLAINT: epistaxis
+PATIENT: 77 years old, female
+ARRIVAL: wheelchair; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 122/65 mmHg, HR 86/min, RR 18/min, temperature 36.8 C, SpO2 not recorded"
+K0789,local,2,2,3,3,"CHIEF COMPLAINT: fever
+PATIENT: 47 years old, male
+ARRIVAL: private ambulance; non-injury presentation
+MENTAL STATUS: responds to pain
+PAIN: no
+VITAL SIGNS: BP 139/96 mmHg, HR 114/min, RR 30/min, temperature 39.5 C, SpO2 not recorded"
+K0738,local,4,4,1,1,"CHIEF COMPLAINT: COCCYGEAL PAIN
+PATIENT: 37 years old, female
+ARRIVAL: private car; injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 7/10
+VITAL SIGNS: BP 129/64 mmHg, HR 106/min, RR 18/min, temperature 36.7 C, SpO2 not recorded"
+K1024,local,3,3,2,2,"CHIEF COMPLAINT: DZ - Dizziness
+PATIENT: 60 years old, male
+ARRIVAL: public ambulance (119); non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 146/80 mmHg, HR 81/min, RR 20/min, temperature 36 C, SpO2 not recorded"
+K0769,local,3,3,2,2,"CHIEF COMPLAINT: dizziness
+PATIENT: 72 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 173/98 mmHg, HR 84/min, RR 16/min, temperature 36.5 C, SpO2 not recorded"
+K0308,local,4,4,1,1,"CHIEF COMPLAINT: Rt abd pain
+PATIENT: 40 years old, female
+ARRIVAL: walk-in; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 3/10
+VITAL SIGNS: BP 101/79 mmHg, HR 86/min, RR 16/min, temperature 36.2 C, SpO2 not recorded"
+K0332,regional,4,4,1,1,"CHIEF COMPLAINT: abd pain
+PATIENT: 47.7 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 3/10
+VITAL SIGNS: BP 120/80 mmHg, HR 76/min, RR 20/min, temperature 36.3 C, SpO2 98%"
+K1030,local,5,5,0,0,"CHIEF COMPLAINT: skin rash
+PATIENT: 61 years old, female
+ARRIVAL: walk-in; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 122/68 mmHg, HR 67/min, RR 16/min, temperature 36.2 C, SpO2 not recorded"
+K0837,local,4,4,1,1,"CHIEF COMPLAINT: 이상한 행동을 한다
+PATIENT: 20 years old, male
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 163/85 mmHg, HR 100/min, RR 20/min, temperature 36 C, SpO2 not recorded"
+K1188,regional,3,3,2,2,"CHIEF COMPLAINT: syncope
+PATIENT: 82 years old, male
+ARRIVAL: public ambulance (119); injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 100/60 mmHg, HR 64/min, RR 20/min, temperature 36.4 C, SpO2 99%"
+K1217,regional,3,3,2,2,"CHIEF COMPLAINT: dyspnea
+PATIENT: 64.2 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 110/80 mmHg, HR 75/min, RR 20/min, temperature 36.3 C, SpO2 98%"
+K0341,local,4,4,1,1,"CHIEF COMPLAINT: rt. side neck pain
+PATIENT: 50 years old, male
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 3/10
+VITAL SIGNS: BP 144/89 mmHg, HR 74/min, RR 20/min, temperature 36 C, SpO2 not recorded"
+K1212,regional,3,3,2,2,"CHIEF COMPLAINT: Open Wound
+PATIENT: 41 years old, female
+ARRIVAL: private car; injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 3/10
+VITAL SIGNS: BP 120/80 mmHg, HR 74/min, RR 20/min, temperature 36.3 C, SpO2 98%"
+K0697,local,4,4,1,1,"CHIEF COMPLAINT: bee sting
+PATIENT: 55 years old, male
+ARRIVAL: walk-in; injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 6/10
+VITAL SIGNS: BP 142/92 mmHg, HR 66/min, RR 18/min, temperature 37.2 C, SpO2 not recorded"
+K0648,local,3,3,2,2,"CHIEF COMPLAINT: pain, abdominal
+PATIENT: 68 years old, male
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 5/10
+VITAL SIGNS: BP 107/73 mmHg, HR 102/min, RR 16/min, temperature 36.3 C, SpO2 not recorded"
+K0007,regional,3,2,3,2,"CHIEF COMPLAINT: With chest discomfort
+PATIENT: 48.5 years old, male
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 3/10
+VITAL SIGNS: BP 110/70 mmHg, HR 70/min, RR 20/min, temperature 36.2 C, SpO2 98%"
+K1017,regional,2,2,3,3,"CHIEF COMPLAINT: mental change
+PATIENT: 58.6 years old, male
+ARRIVAL: public ambulance (119); injury presentation
+MENTAL STATUS: responds to voice
+PAIN: no
+VITAL SIGNS: BP 160/100 mmHg, HR 66/min, RR 20/min, temperature 36.5 C, SpO2 99%"
+K0960,local,4,4,1,1,"CHIEF COMPLAINT: eyelid laceration
+PATIENT: 50 years old, male
+ARRIVAL: private car; injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 137/76 mmHg, HR 103/min, RR 16/min, temperature 36.3 C, SpO2 not recorded"
+K0665,regional,2,2,3,3,"CHIEF COMPLAINT: ant. chest pain
+PATIENT: 84.5 years old, male
+ARRIVAL: private ambulance; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 5/10
+VITAL SIGNS: BP 190/100 mmHg, HR 66/min, RR 20/min, temperature 36.6 C, SpO2 96%"
+K0340,local,4,4,1,1,"CHIEF COMPLAINT: rt flank pain
+PATIENT: 50 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 3/10
+VITAL SIGNS: BP 145/92 mmHg, HR 65/min, RR 20/min, temperature 36.6 C, SpO2 not recorded"
+K0961,local,3,3,2,2,"CHIEF COMPLAINT: Urticarial rash
+PATIENT: 50 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 140/73 mmHg, HR 91/min, RR 22/min, temperature 37.4 C, SpO2 not recorded"
+K0087,regional,3,4,1,2,"CHIEF COMPLAINT: fever
+PATIENT: 74.5 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 4/10
+VITAL SIGNS: BP 150/80 mmHg, HR 64/min, RR 20/min, temperature 36.5 C, SpO2 97%"
+K0427,regional,4,4,1,1,"CHIEF COMPLAINT: RUQ pain
+PATIENT: 77.6 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 3/10
+VITAL SIGNS: BP 120/80 mmHg, HR 80/min, RR 20/min, temperature 36 C, SpO2 97%"
+K1071,local,3,3,2,2,"CHIEF COMPLAINT: general weakness
+PATIENT: 67 years old, male
+ARRIVAL: public ambulance (119); non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 97/71 mmHg, HR 103/min, RR 24/min, temperature 37.3 C, SpO2 not recorded"
+K1092,regional,4,4,1,1,"CHIEF COMPLAINT: Urinary frequency
+PATIENT: 69.3 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 150/90 mmHg, HR 78/min, RR 20/min, temperature 36.8 C, SpO2 98%"
+K0618,regional,3,3,2,2,"CHIEF COMPLAINT: headache
+PATIENT: 51 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 5/10
+VITAL SIGNS: BP 110/70 mmHg, HR 80/min, RR 20/min, temperature 36 C, SpO2 98%"
+K0273,local,4,4,1,1,"CHIEF COMPLAINT: vomiting
+PATIENT: 29 years old, male
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 3/10
+VITAL SIGNS: BP 138/88 mmHg, HR 97/min, RR 20/min, temperature 36 C, SpO2 not recorded"
+K0904,local,3,3,2,2,"CHIEF COMPLAINT: abd pain
+PATIENT: 36 years old, female
+ARRIVAL: private ambulance; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 126/65 mmHg, HR 108/min, RR 18/min, temperature 38 C, SpO2 not recorded"
+K0411,regional,4,4,1,1,"CHIEF COMPLAINT: Lower Back Pain
+PATIENT: 73.8 years old, female
+ARRIVAL: public ambulance (119); injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 3/10
+VITAL SIGNS: BP 140/80 mmHg, HR 96/min, RR 20/min, temperature 36.2 C, SpO2 97%"
+K1166,local,3,3,2,2,"CHIEF COMPLAINT: tachycardia
+PATIENT: 79 years old, female
+ARRIVAL: private ambulance; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 111/58 mmHg, HR 90/min, RR 22/min, temperature 37.5 C, SpO2 not recorded"
+K1150,regional,2,2,3,3,"CHIEF COMPLAINT: Lt. motor weakness
+PATIENT: 76.7 years old, female
+ARRIVAL: private ambulance; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 130/70 mmHg, HR 80/min, RR 18/min, temperature 36.4 C, SpO2 99%"
+K0137,local,3,4,1,2,"CHIEF COMPLAINT: vomiting
+PATIENT: 57 years old, male
+ARRIVAL: walk-in; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 123/78 mmHg, HR 82/min, RR 20/min, temperature 36.2 C, SpO2 not recorded"
+K0435,regional,2,2,3,3,"CHIEF COMPLAINT: dyspnea
+PATIENT: 79.7 years old, male
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 3/10
+VITAL SIGNS: BP 120/80 mmHg, HR 118/min, RR 20/min, temperature 36 C, SpO2 76%"
+K0784,local,2,2,3,3,"CHIEF COMPLAINT: sleeping tendency
+PATIENT: 67 years old, male
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: responds to voice
+PAIN: no
+VITAL SIGNS: BP 153/64 mmHg, HR 100/min, RR 20/min, temperature 37.8 C, SpO2 not recorded"
+K0734,regional,4,4,1,1,"CHIEF COMPLAINT: both leg pain
+PATIENT: 28.1 years old, male
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 7/10
+VITAL SIGNS: BP 100/60 mmHg, HR 78/min, RR 20/min, temperature 36.6 C, SpO2 97%"
+K0763,local,3,3,2,2,"CHIEF COMPLAINT: Rt.arm weakness
+PATIENT: 51 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: responds to voice
+PAIN: no
+VITAL SIGNS: BP 179/112 mmHg, HR 90/min, RR 18/min, temperature 36.8 C, SpO2 not recorded"
+K0391,regional,2,2,3,3,"CHIEF COMPLAINT: ant. chest pain
+PATIENT: 66.4 years old, male
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 3/10
+VITAL SIGNS: BP 120/80 mmHg, HR 63/min, RR 20/min, temperature 36 C, SpO2 97%"
+K0736,local,3,3,2,2,"CHIEF COMPLAINT: abd pain
+PATIENT: 36 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 7/10
+VITAL SIGNS: BP 131/70 mmHg, HR 53/min, RR 20/min, temperature 36.6 C, SpO2 not recorded"
+K0805,local,1,1,3,3,"CHIEF COMPLAINT: mental change
+PATIENT: 79 years old, female
+ARRIVAL: public ambulance (119); non-injury presentation
+MENTAL STATUS: unresponsive
+PAIN: no
+VITAL SIGNS: BP 80/45 mmHg, HR 61/min, RR 20/min, temperature 36 C, SpO2 not recorded"
+K0573,local,3,3,2,2,"CHIEF COMPLAINT: headache
+PATIENT: 22 years old, female
+ARRIVAL: public ambulance (119); injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 5/10
+VITAL SIGNS: BP 106/69 mmHg, HR 71/min, RR 16/min, temperature 36.5 C, SpO2 not recorded"
+K1262,regional,2,2,3,3,"CHIEF COMPLAINT: G/W-General weakness
+PATIENT: 77.8 years old, male
+ARRIVAL: private ambulance; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 80/50 mmHg, HR 74/min, RR 20/min, temperature 36.5 C, SpO2 95%"
+K0937,regional,4,4,1,1,"CHIEF COMPLAINT: skin eruption
+PATIENT: 44 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 110/60 mmHg, HR 110/min, RR 20/min, temperature 37.5 C, SpO2 98%"
+K0866,local,4,4,1,1,"CHIEF COMPLAINT: general weakness
+PATIENT: 26 years old, male
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 158/109 mmHg, HR 77/min, RR 20/min, temperature 36.6 C, SpO2 not recorded"
+K0706,regional,1,1,3,3,"CHIEF COMPLAINT: abd pain
+PATIENT: 60.6 years old, male
+ARRIVAL: private ambulance; injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 6/10
+VITAL SIGNS: BP not recorded/not recorded mmHg, HR not recorded/min, RR not recorded/min, temperature not recorded C, SpO2 not recorded"
+K0036,regional,3,2,3,2,"CHIEF COMPLAINT: hematochezia
+PATIENT: 27 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 120/80 mmHg, HR 84/min, RR 20/min, temperature 36.8 C, SpO2 97%"
+K0832,local,2,2,3,3,"CHIEF COMPLAINT: altered mentality
+PATIENT: 18 years old, male
+ARRIVAL: private ambulance; non-injury presentation
+MENTAL STATUS: responds to pain
+PAIN: no
+VITAL SIGNS: BP 102/65 mmHg, HR 86/min, RR 20/min, temperature 36.3 C, SpO2 not recorded"
+K0014,local,4,2,3,1,"CHIEF COMPLAINT: abd pain
+PATIENT: 55 years old, male
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 3/10
+VITAL SIGNS: BP 121/78 mmHg, HR 80/min, RR 20/min, temperature 36.4 C, SpO2 not recorded"
+K1152,local,3,3,2,2,"CHIEF COMPLAINT: dizziness
+PATIENT: 77 years old, male
+ARRIVAL: public ambulance (119); non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 123/77 mmHg, HR 75/min, RR 20/min, temperature 36.3 C, SpO2 not recorded"
+K0828,local,4,4,1,1,"CHIEF COMPLAINT: forehead laceration
+PATIENT: 16 years old, male
+ARRIVAL: public ambulance (119); injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 137/79 mmHg, HR 81/min, RR 16/min, temperature 37.7 C, SpO2 not recorded"
+K0702,regional,4,4,1,1,"CHIEF COMPLAINT: ocular pain, Lt.
+PATIENT: 58 years old, male
+ARRIVAL: private car; injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 6/10
+VITAL SIGNS: BP 160/100 mmHg, HR 84/min, RR 20/min, temperature 36.5 C, SpO2 97%"
+K0364,regional,2,2,3,3,"CHIEF COMPLAINT: Lt hemiparesis
+PATIENT: 57.5 years old, male
+ARRIVAL: private ambulance; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 3/10
+VITAL SIGNS: BP 150/100 mmHg, HR 55/min, RR 20/min, temperature 36 C, SpO2 98%"
+K1038,regional,3,3,2,2,"CHIEF COMPLAINT: dizziness
+PATIENT: 62.4 years old, male
+ARRIVAL: public ambulance (119); non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 110/70 mmHg, HR 64/min, RR 20/min, temperature 36 C, SpO2 98%"
+K0510,regional,4,4,1,1,"CHIEF COMPLAINT: toe pain
+PATIENT: 52.3 years old, female
+ARRIVAL: private car; injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 4/10
+VITAL SIGNS: BP 110/70 mmHg, HR 80/min, RR 20/min, temperature 36.8 C, SpO2 98%"
+K1080,local,2,2,3,3,"CHIEF COMPLAINT: hypoglycemic
+PATIENT: 68 years old, male
+ARRIVAL: public ambulance (119); non-injury presentation
+MENTAL STATUS: responds to voice
+PAIN: no
+VITAL SIGNS: BP 80/31 mmHg, HR 59/min, RR 20/min, temperature 36.2 C, SpO2 not recorded"
+K0671,local,3,3,2,2,"CHIEF COMPLAINT: visual disturbance
+PATIENT: 18 years old, male
+ARRIVAL: walk-in; injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 6/10
+VITAL SIGNS: BP 157/72 mmHg, HR 103/min, RR 18/min, temperature 36.6 C, SpO2 not recorded"
+K1074,regional,1,1,3,3,"CHIEF COMPLAINT: mental change
+PATIENT: 67.7 years old, female
+ARRIVAL: private ambulance; non-injury presentation
+MENTAL STATUS: unresponsive
+PAIN: no
+VITAL SIGNS: BP not recorded/not recorded mmHg, HR 114/min, RR not recorded/min, temperature 35.8 C, SpO2 95%"
+K0454,local,2,2,3,3,"CHIEF COMPLAINT: pain, chest
+PATIENT: 81 years old, male
+ARRIVAL: public ambulance (119); non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 4/10
+VITAL SIGNS: BP 152/70 mmHg, HR 60/min, RR 20/min, temperature 36 C, SpO2 not recorded"
+K0324,regional,3,3,2,2,"CHIEF COMPLAINT: dyspnea
+PATIENT: 44 years old, male
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 3/10
+VITAL SIGNS: BP 130/80 mmHg, HR 102/min, RR 20/min, temperature 37.1 C, SpO2 98%"
+K0737,local,4,4,1,1,"CHIEF COMPLAINT: Injury, Leg
+PATIENT: 36 years old, female
+ARRIVAL: wheelchair; injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 7/10
+VITAL SIGNS: BP 135/85 mmHg, HR 96/min, RR 24/min, temperature 36.6 C, SpO2 not recorded"
+K0215,local,2,2,3,3,"CHIEF COMPLAINT: Discomfort, Chest
+PATIENT: 69 years old, female
+ARRIVAL: walk-in; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 2/10
+VITAL SIGNS: BP 106/70 mmHg, HR 73/min, RR 20/min, temperature 36.6 C, SpO2 not recorded"
+K0555,regional,2,2,3,3,"CHIEF COMPLAINT: Left chest pain
+PATIENT: 89.2 years old, female
+ARRIVAL: public ambulance (119); non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 4/10
+VITAL SIGNS: BP 100/60 mmHg, HR 48/min, RR 20/min, temperature 36 C, SpO2 95%"
+K0363,regional,4,4,1,1,"CHIEF COMPLAINT: headache
+PATIENT: 57.3 years old, female
+ARRIVAL: public ambulance (119); non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 3/10
+VITAL SIGNS: BP 180/100 mmHg, HR 68/min, RR 22/min, temperature 36.2 C, SpO2 98%"
+K0047,local,3,2,3,2,"CHIEF COMPLAINT: dyspnea
+PATIENT: 70 years old, male
+ARRIVAL: public ambulance (119); non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 116/76 mmHg, HR 90/min, RR 20/min, temperature 36.7 C, SpO2 not recorded"
+K0902,regional,3,3,2,2,"CHIEF COMPLAINT: dyspnea
+PATIENT: 35.6 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: no
+VITAL SIGNS: BP 120/80 mmHg, HR 68/min, RR 24/min, temperature 36.4 C, SpO2 100%"
+K0313,local,4,4,1,1,"CHIEF COMPLAINT: RLQ pain
+PATIENT: 41 years old, female
+ARRIVAL: private car; non-injury presentation
+MENTAL STATUS: alert
+PAIN: yes, numeric rating 3/10
+VITAL SIGNS: BP 144/96 mmHg, HR 97/min, RR 18/min, temperature 37 C, SpO2 not recorded"

@@ -1,0 +1,104 @@
+%% Computer Methods and Programs in Biomedicine (Elsevier) version.
+%% elsarticle, final 5p two-column Times layout. Body shared with the Health and Technology version.
+%% Every reported result is a macro generated from results/ (experiments/e13_macros.py).
+%% Markers: % AUTHOR INPUT REQUIRED -> only the authors can supply this.
+\documentclass[final,5p,times,twocolumn]{elsarticle}
+
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{mdblue}{HTML}{2A78D6}
+\definecolor{mdorange}{HTML}{EB6834}
+\definecolor{mdaqua}{HTML}{1BAF7A}
+\definecolor{mdviolet}{HTML}{6250D6}
+\definecolor{mdred}{HTML}{E34948}
+\definecolor{mdgrey}{HTML}{8A8984}
+
+% Let figures sit close to where they are cited in the two-column layout.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dblfloatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{3}
+\setcounter{totalnumber}{5}
+
+\newcommand{\botrule}{\bottomrule}
+\newcommand{\methodsname}{Methods}
+\newenvironment{widefigure}{\begin{figure*}[t]}{\end{figure*}}
+\newenvironment{widetable}{\begin{table*}[t]}{\end{table*}}
+\newenvironment{coltable}{\begin{table}[t]}{\end{table}}
+\newcommand{\authornote}[1]{{\color{red}\textbf{[#1]}}}
+
+\input{results_macros}
+\input{abstract_parts}
+
+\journal{Computer Methods and Programs in Biomedicine}
+
+\newcommand{\RepoURL}{REPOSITORY-ADDRESS}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Where does safety come from? An empirical evaluation of a multi-tenant hospital information system with clinician-gated LLM triage on public data}
+
+% AUTHOR INPUT REQUIRED: ORCID iDs, e-mail addresses of all authors, full name of "PSIT" and postal address.
+\author[psit]{Ananya Agarwal}
+\author[psit]{Anandi Singh}
+\author[psit]{Anand Rawat\corref{cor1}}
+\ead{anandrawat_yzack@ieee.org}
+\author[psit]{Brijesh Kumar Chaurasia}
+\cortext[cor1]{Corresponding author.}
+\affiliation[psit]{organization={Department of Computer Science and Engineering, PSIT},
+            city={Kanpur},
+            country={India}}
+
+\begin{abstract}
+\noindent\textbf{Background and Objective:} \AbsPurpose\par
+\noindent\textbf{Methods:} \AbsMethods\par
+\noindent\textbf{Results:} \AbsResults\par
+\noindent\textbf{Conclusions:} \AbsConclusions
+\end{abstract}
+
+\begin{keyword}
+Hospital information systems \sep Clinical decision support \sep Large language models \sep Emergency triage \sep Concurrency control \sep Multi-tenancy
+\end{keyword}
+
+\end{frontmatter}
+
+\input{body}
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial or not-for-profit sectors.
+
+\section*{Ethics statement}
+This study used only publicly available, de-identified datasets released by their custodians for research \cite{moon2019ktas,demnerfushman2016iu}; no data were collected from human participants, no attempt was made to re-identify any individual, and ethics approval and informed consent were therefore not required.
+
+\section*{CRediT authorship contribution statement}
+All authors contributed to the conception and design of the study, the implementation of the system and the experiments, the analysis and the writing of the manuscript. All authors read and approved the final manuscript.
+
+\section*{Data availability}
+The triage records are S1 Data of Moon et al.\ \cite{moon2019ktas} (CC BY 4.0), the radiology reports are distributed by the U.S. National Library of Medicine \cite{demnerfushman2016iu}, and the hospital capacity (HHS) and National Drug Code (FDA) data are public. Derived splits, labelling rules, prompts, raw model outputs, result files and the source code are available at \url{\RepoURL}.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During this work the authors used Claude (Anthropic), an AI assistant, to help write and debug the software, the experiment and analysis scripts, and to draft and edit the text of the manuscript. The authors reviewed and edited all of its output, checked every reported number against the result files, and take full responsibility for the content of this article.
+
+\section*{Acknowledgements}
+We thank the custodians of the public datasets used here: Moon and colleagues, the Indiana University and National Library of Medicine teams, and the U.S. Department of Health and Human Services and Food and Drug Administration.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}

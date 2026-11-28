@@ -1,0 +1,119 @@
+{
+  "hospital": "Indiana University Health",
+  "abandoned": {
+    "ttl_s": 15,
+    "cleanup_interval_s": 1.0,
+    "n_beds": 200,
+    "holds_taken": 200,
+    "second_lock_during_hold_status": 409,
+    "beds_recovered": 200,
+    "delay_after_expiry_s_min": 0.040257930755615234,
+    "delay_after_expiry_s_median": 0.5158252716064453,
+    "delay_after_expiry_s_max": 1.364206075668335,
+    "released_before_expiry": 0,
+    "stale_confirm_status": {
+      "409": 200
+    },
+    "relocked": 200,
+    "confirmed_rows": 0,
+    "expired_rows": 200
+  },
+  "expiry_race": {
+    "n": 600,
+    "confirm_200": 249,
+    "confirm_409": 351,
+    "db_confirmed": 249,
+    "db_expired": 351,
+    "inconsistent_confirmed": 0,
+    "inconsistent_expired": 0,
+    "ok_after_expiry": 0,
+    "reps": 3,
+    "unresolved": 0
+  },
+  "redis_failure": [
+    {
+      "mode": "redis",
+      "rep": 1,
+      "status": {
+        "409": 858,
+        "201": 142
+      },
+      "lock_backends": {
+        "local-fallback": 142
+      },
+      "confirmed": 142,
+      "distinct_beds": 100,
+      "conflicting_confirmations": 42
+    },
+    {
+      "mode": "redis",
+      "rep": 2,
+      "status": {
+        "409": 845,
+        "201": 155
+      },
+      "lock_backends": {
+        "local-fallback": 155
+      },
+      "confirmed": 155,
+      "distinct_beds": 100,
+      "conflicting_confirmations": 55
+    },
+    {
+      "mode": "redis",
+      "rep": 3,
+      "status": {
+        "409": 858,
+        "201": 142
+      },
+      "lock_backends": {
+        "local-fallback": 142
+      },
+      "confirmed": 142,
+      "distinct_beds": 100,
+      "conflicting_confirmations": 42
+    },
+    {
+      "mode": "redis_cas",
+      "rep": 1,
+      "status": {
+        "409": 900,
+        "201": 100
+      },
+      "lock_backends": {
+        "local-fallback": 100
+      },
+      "confirmed": 100,
+      "distinct_beds": 100,
+      "conflicting_confirmations": 0
+    },
+    {
+      "mode": "redis_cas",
+      "rep": 2,
+      "status": {
+        "201": 100,
+        "409": 900
+      },
+      "lock_backends": {
+        "local-fallback": 100
+      },
+      "confirmed": 100,
+      "distinct_beds": 100,
+      "conflicting_confirmations": 0
+    },
+    {
+      "mode": "redis_cas",
+      "rep": 3,
+      "status": {
+        "409": 900,
+        "201": 100
+      },
+      "lock_backends": {
+        "local-fallback": 100
+      },
+      "confirmed": 100,
+      "distinct_beds": 100,
+      "conflicting_confirmations": 0
+    }
+  ]
+}

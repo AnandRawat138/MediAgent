@@ -1,0 +1,481 @@
+%Version 3.1 December 2024 -- Springer Nature LaTeX template (sn-jnl)
+% Manuscript for Journal of Medical Systems.
+%
+% Every reported result is a macro defined in results_macros.tex, which
+% experiments/e13_macros.py generates from the saved result files. Nothing is typed in by hand.
+% build_submission.py inlines that file to give the single .tex file the journal asks for.
+%
+% Markers:  % AUTHOR INPUT REQUIRED  -> only the authors can supply this
+%           \authornote{...}          -> printed in red until \showauthornotesfalse
+
+\documentclass[pdflatex,sn-basic,Numbered]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{url}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+\usepackage{array}%
+\usepackage{tikz}%
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric}
+
+\definecolor{mdblue}{HTML}{2A78D6}
+\definecolor{mdorange}{HTML}{EB6834}
+\definecolor{mdaqua}{HTML}{1BAF7A}
+\definecolor{mdviolet}{HTML}{6250D6}
+\definecolor{mdred}{HTML}{E34948}
+\definecolor{mdgrey}{HTML}{8A8984}
+
+\newif\ifshowauthornotes
+\showauthornotestrue
+\newcommand{\authornote}[1]{\ifshowauthornotes{\color{red}\textbf{[#1]}}\fi}
+
+\input{results_macros}
+\input{abstract_parts}
+
+\raggedbottom
+
+\newcommand{\RepoURL}{REPOSITORY-ADDRESS}
+
+\begin{document}
+
+\title[MediAgent: where safety comes from in a multi-tenant HIS]{Where Does Safety Come From? An Empirical Evaluation of a Multi-Tenant Hospital Information System with Clinician-Gated LLM Triage on Public Data}
+
+% AUTHOR INPUT REQUIRED: e-mail addresses of the non-corresponding authors, ORCID iDs,
+% full organisation name for "PSIT" and the full postal address.
+\author[1]{\fnm{Ananya} \sur{Agarwal}}
+\author[1]{\fnm{Anandi} \sur{Singh}}
+\author*[1]{\fnm{Anand} \sur{Rawat}}\email{anandrawat\_yzack@ieee.org}
+\author[1]{\fnm{Brijesh Kumar} \sur{Chaurasia}}
+\affil*[1]{\orgdiv{Department of Computer Science and Engineering}, \orgname{PSIT}, \orgaddress{\city{Kanpur}, \country{India}}}
+
+\abstract{\textbf{Purpose:} \AbsPurpose{} \textbf{Methods:} \AbsMethods{} \textbf{Results:} \AbsResults{} \textbf{Conclusions:} \AbsConclusions}
+
+\keywords{Hospital information systems, Clinical decision support, Large language models, Emergency triage, Multi-tenancy, Concurrency control}
+
+\maketitle
+
+% =========================================================================
+\section{Introduction}\label{sec:intro}
+% =========================================================================
+
+Hospital information systems (HISs) now coordinate clinical documents, appointments, beds, medicines, insurance claims and notifications on one platform. Digital health strengthens health systems only when technological, organisational and human factors are handled together \cite{who2025digital}, and reviews still find that weak integration limits what HISs deliver \cite{epizitone2023his}. Interoperability standards such as HL7 FHIR govern exchange between systems \cite{ayaz2021fhir}, but not how one system keeps its own workflows consistent.
+
+Two developments make that consistency harder. Large language models (LLMs) are being explored for structuring and prioritising clinical text \cite{singhal2023clinicalknowledge,wang2024llmhealth}, yet most evaluations use knowledge benchmarks rather than real records inside working systems \cite{bedi2025llmevaluation}; when model output can reorder a clinician's work, the system must constrain and validate it and keep a person in the decision \cite{lee2023gpt4medicine}. And beds are finite and contested: a flow that checks availability and then writes a reservation in separate steps can confirm two patients for one bed, a classical concurrency anomaly \cite{bernstein1981concurrency} with direct consequences for patient flow \cite{clark2022accessblock}. A platform shared by several hospitals adds a third requirement: staff of one hospital must not manage another hospital's beds, stock or personnel.
+
+These concerns are usually studied apart: interoperability platforms rarely test concurrent reservation, clinical-LLM studies rarely examine authorisation or event delivery, and bed research optimises capacity rather than transactional correctness. Modular, event-driven architectures are spreading in medical software \cite{bathelt2025modular,surantha2022event}, but modularity alone does not show that tenant context, state, model output and notifications stay coherent under load and when components fail.
+
+This paper presents MediAgent, a modular, event-driven, multi-tenant HIS, with a working implementation and an evaluation that uses only public real data. The contribution is architectural and empirical, not a new language model. We address five research questions:
+
+\begin{itemize}
+\item[\textbf{RQ1}] Can independently developed hospital modules be integrated through explicit service and event contracts so that cross-module workflows complete reliably, including across server processes and through a process crash?
+\item[\textbf{RQ2}] How closely does a structured, locally hosted LLM pipeline agree with expert triage of real emergency-department records, compared with conventional baselines and with the triage nurses who saw the same patients, and which pipeline components matter?
+\item[\textbf{RQ3}] Which coordination mechanisms prevent conflicting bed confirmations under concurrent demand, at what cost, and how do they behave when a component fails?
+\item[\textbf{RQ4}] Does the architecture enforce hospital-tenant boundaries, role permissions and care-relationship rules across every API route?
+\item[\textbf{RQ5}] How do latency, throughput and error rate change as concurrent load increases?
+\end{itemize}
+
+The contributions are as follows.
+
+\begin{itemize}
+\item[\textbf{C1}] A modular, event-driven, multi-tenant HIS architecture that separates authoritative transactional state from its asynchronous consequences through a transactional outbox, and that scopes tenant isolation to hospital-owned resources while governing patient records through care relationships.
+\item[\textbf{C2}] A Lock--Confirm reservation protocol, a time-bounded persistent hold validated against the database, and an experimental decomposition showing which coordination layer actually provides safety: a process-local lock and a lease-based distributed mutex alone both failed, whereas database-validated transitions did not.
+\item[\textbf{C3}] A clinician-gated document pipeline (text extraction with OCR fallback, locally hosted LLM, schema validation, ordinal risk, mandatory review, the last implemented and functionally tested but not evaluated with clinicians) and a reproducible benchmark of it on \KtasEvalN{} expert-triaged public emergency-department records against the triage nurses, three baselines and three ablations. The model agreed with experts at the level of the baselines and far below the nurses, which quantifies why its output must stay advisory.
+\item[\textbf{C4}] A reproducible evaluation built entirely on public data, with the code, data processing and result files released together, covering clinical agreement, concurrency, recovery, event durability, authorisation and load.
+\end{itemize}
+
+The principal findings are these. Reservation safety came from the database, not from the locks placed in front of it: a process-local lock and a lease-based Redis mutex each let conflicting confirmations through (up to \ListLocalFourMax{} and \ListRedisFourMax{} per run), whereas every database-validated transition produced none in any run. Writing events in the same transaction as the state change turned a bus that delivered \EvMemFourWsBed{} of \EvRunsBed{} notifications across processes and lost \CrashDirectLost{} of \CrashDirectCommitted{} events in a crash into one that delivered all of them. All \SecCrossN{} cross-tenant, \SecRbacN{} role and \SecPatientN{} patient-record violations were refused across every route. On the clinical side, the local LLM reached a quadratic-weighted $\kappa$ of \KtasFewKappa{} against expert triage, comparable to fine-tuned BioBERT (\KtasBertKappa) and a simple vital-sign rule (\KtasRuleKappa), while the triage nurses reached \KtasNurseKappa. The system-level results support the architecture; the clinical result supports its central design rule, that model output is a suggestion a clinician must accept.
+
+% =========================================================================
+\section{Related Work}\label{sec:related}
+% =========================================================================
+
+\paragraph{Hospital information systems and interoperability.}
+HIS interoperability combines standards, terminologies and service interfaces, with HL7 FHIR, CDA, SNOMED CT, LOINC and ICD recurring across implementations \cite{torabmiandoab2023interoperability}. FHIR is increasingly used for integration in research infrastructures, although profile, terminology and version differences limit semantic uniformity \cite{vorisek2022fhirresearch}. SMART and SMART on FHIR separated substitutable applications from the EHR behind stable contracts \cite{mandl2012smart,mandel2016smartfhir}, and implementations show that such contracts also require authorisation, auditing and mapping layers \cite{bloomfield2017smartfhir,lazarova2021fhirarchitecture,goeg2018telemedicine}. These works stabilise external contracts; they do not address concurrent reservation, tenant isolation or internal event delivery.
+
+\paragraph{Modular and event-driven healthcare architectures.}
+Service orientation supports reuse of decision-support services \cite{loya2014soa}; microservices have been applied to patient support and healthcare development frameworks \cite{roca2020microservice,zaki2022microservice}; and modular architectures are spreading in medical software \cite{bathelt2025modular}, while service granularity remains context dependent \cite{casanova2025architecturalpatterns}. Publish--subscribe communication has long been used for clinical notification \cite{geissbuhler1997pubsub} and to expose events from a commercial EMR while leaving the transactional record authoritative \cite{narus2018pubsub}. What happens to such events when a process fails between a commit and its notification is rarely measured.
+
+\paragraph{Multi-tenancy and access control.}
+Healthcare cloud work has framed shared infrastructure as a security problem \cite{zhang2010securitycloud}, proposed SaaS platforms with tenant management for decision support \cite{oh2015healthcaresaas} and added cryptographic protection for multi-tenant analytics \cite{babu2025privacy}. Role-based access control answers whether a role may perform an action; tenant isolation asks whether it may do so on a particular organisation's resource. Experimental tests of both across all routes of a heterogeneous clinical and operational system are uncommon.
+
+\paragraph{LLMs, clinical text and triage.}
+Reviews of clinical LLMs report promising applications alongside bias, unsupported generation, privacy concerns and heterogeneous evaluation \cite{park2024clinicalutility,meng2024llmmedicine}; agentic designs enlarge the space in which errors propagate \cite{yuan2025agentic,wang2025medicalagents,chen2025llmagents}. Structured extraction with explicit targets \cite{mulyar2021mtclinicalbert}, heterogeneous document types \cite{miller2026documentmetadata}, fidelity requirements for generated summaries \cite{ghosh2025medsummarization} and OCR as an error source \cite{smith2007tesseract,james2024ocrrecords} all argue for treating text acquisition, interpretation, validation and review as separate stages. Domain-pretrained encoders such as BioBERT are the usual supervised comparator \cite{lee2020biobert}. Triage itself is an established human task with measurable inter-rater agreement; for the Korean Triage and Acuity Scale (KTAS), nurse triage agreed with expert consensus with a weighted kappa of 0.83 in the study whose data we reuse \cite{moon2019ktas}.
+
+\paragraph{Closest published evaluations.}
+Table~\ref{tab:related} compares the five evaluations closest to ours. In emergency triage, Masanneck et al.\ compared several hosted and open LLMs with professional raters on 124 vignettes built from real cases under the Manchester Triage System; GPT-4-based ChatGPT reached a quadratic-weighted $\kappa$ of about 0.67, similar to untrained doctors, the models tended to over-triage, and none matched professionally trained raters \cite{masanneck2024triage}. Williams et al.\ asked GPT-4 which of two patients was more acute in 10,000 pairs drawn from 251,401 visits and found it correct in 89\% of pairs \cite{williams2024acuity}. Lee et al.\ classified KTAS~3--5 patients from recorded triage conversations and reported a best accuracy of 73.8\% \cite{lee2025ktasllm}. In radiology, Mukherjee et al.\ showed that a locally run open model (Vicuna-13B) could label chest radiograph reports with moderate to substantial agreement with established labelers \cite{mukherjee2023vicuna}, and Nowak et al.\ found open-weight models competitive with GPT-4o in extracting chest radiograph findings \cite{nowak2025openweights}, which supports running the model on site. All five evaluate a model offline. None places it inside a system with authorisation, review and state, and none reports what the surrounding system must guarantee for the model's output to be used safely. Our clinical result is consistent with theirs where they overlap: our LLM also over-triaged more often than the nurses and stayed well below them.
+
+\begin{table}[h]
+\caption{Closest published evaluations compared with this work}\label{tab:related}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
+\toprule
+Study & Task and data & Reference standard & Models & Headline result \\
+\midrule
+Masanneck et al.\ 2024 \cite{masanneck2024triage} & ED triage (MTS), 124 vignettes from real cases & Consensus of professional raters & Hosted and open LLMs & ChatGPT (GPT-4) $\kappa\approx0.67$; over-triage \\
+\addlinespace[2pt]
+Williams et al.\ 2024 \cite{williams2024acuity} & Higher-acuity patient in 10,000 ED visit pairs & ESI assigned at triage & GPT-4 & 89\% of pairs correct \\
+\addlinespace[2pt]
+Lee et al.\ 2025 \cite{lee2025ktasllm} & KTAS 3--5 from triage conversations & Nurse KTAS, physician review & Hosted LLMs & Best accuracy 73.8\% \\
+\addlinespace[2pt]
+Mukherjee et al.\ 2023 \cite{mukherjee2023vicuna} & Labelling 13 findings in chest radiograph reports & Existing labelers; radiologist subset & Local Vicuna-13B & Moderate to substantial agreement \\
+\addlinespace[2pt]
+Nowak et al.\ 2025 \cite{nowak2025openweights} & Findings in chest radiograph reports & Annotated reports & 17 open-weight, closed LLMs & Open weights competitive with GPT-4o \\
+\addlinespace[2pt]
+\midrule
+This work & KTAS 1--5, \KtasEvalN{} public ED records; plus system tests (concurrency, events, authorisation, load) & Expert triage from the full chart & Local Qwen2.5-14B; BioBERT, linear, rule; nurses & $\kappa$ \KtasFewKappa{} vs nurses \KtasNurseKappa; model gated by clinician review \\
+\addlinespace[2pt]
+\botrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Bed allocation and concurrency control.}
+Bed research concentrates on how much capacity is needed and how to allocate it \cite{ravaghi2020bedmodels,humphreys2022capacity,he2019bedmanagement,nguyen2005bedcapacity,hu2021patientflow,oliveira2020simulation}, not on whether two requests can both acquire one bed. That is a transaction-processing question \cite{eswaran1976predicate,bernstein1981concurrency}. Lock services and coordination kernels showed that distributed locks need explicit failure and expiry semantics \cite{burrows2006chubby,hunt2010zookeeper}; leases bound how long a holder is trusted \cite{gray1989leases}; and linearisability gives a correctness notion for concurrent objects \cite{herlihy1990linearizability}. Interactive reservations add the need to hold a resource for minutes without holding a lock.
+
+\paragraph{Gap.}
+Each strand supplies a necessary mechanism, but evidence is usually confined to one concern. We are not aware of an evaluation that exercises clinical-LLM agreement on real records, reservation correctness with a decomposition of coordination layers, event durability across a crash and route-complete authorisation within one hospital system built on public data. The novelty of this work is therefore not a new model or a new protocol in isolation, but evidence, gathered in one system and reproducible by others, about which mechanism actually carries each safety property, including the evidence that the language model cannot carry the clinical one alone.
+
+% =========================================================================
+\section{Requirements and Design Objectives}\label{sec:requirements}
+% =========================================================================
+
+MediAgent serves patients, doctors, hospital staff and administrators of several hospitals on shared infrastructure. Its scope covers authentication, hospital and staff administration, clinical-document upload and analysis, clinician review, prescriptions, appointments, bed reservation, medicine sourcing, insurance claims and real-time notification. Six objectives guide the design. Modules expose capabilities without depending on one another's internals (DO1, modularity) and interact only through service or event contracts (DO2, controlled coupling). Identity, role and tenant context travel with every request (DO3). Operations on shared state preserve their invariants under concurrency (DO4). A failure in a non-critical consumer cannot undo a committed operation, and temporary states return to a valid state (DO5). Every property is measured rather than assumed (DO6). Model output is advisory and enters the record only through a clinician's decision (DO7). Table~\ref{tab:trace} links research questions, mechanisms and evaluation.
+
+\begin{table}[h]
+\caption{Research questions, mechanisms and evaluation}\label{tab:trace}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}p{0.06\textwidth}p{0.42\textwidth}p{0.42\textwidth}@{}}
+\toprule
+RQ & Mechanism & Evaluation \\
+\midrule
+RQ1 & Module registry; transactional outbox; Redis fan-out to WebSocket clients & Two cross-module workflows in three bus configurations; crash of a server mid-burst; injected consumer failure \\
+RQ2 & Extraction and OCR; locally hosted LLM; schema validation; ordinal risk; clinician review & Expert-triaged ED records (primary) and indexed radiology reports (secondary); baselines; ablations; nurse comparator \\
+RQ3 & Lock--Confirm hold; database-validated transition; optional Redis mutex & 1,000 concurrent patients, 10 coordination conditions, two workloads, five runs each; expiry, race and outage tests \\
+RQ4 & Role permissions; tenant predicate; care relationships; audit of denials & Every API route: cross-tenant, role, patient-record, authentication and indirect tests, each with positive controls \\
+RQ5 & Four independent server processes & k6 closed-loop load at 100, 500 and 1,000 virtual users, three runs each \\
+\botrule
+\end{tabular*}
+\end{table}
+
+% =========================================================================
+\section{MediAgent Architecture}\label{sec:architecture}
+% =========================================================================
+
+\subsection{Overview}\label{subsec:overview}
+
+Figure~\ref{fig:architecture} shows the architecture. Role-specific clients call one API. Each request is authenticated, its role and tenant are resolved, and only then does it reach a functional module. Five modules are discovered and mounted at start-up by a registry: core services (identity, hospitals, staff, care relationships, audit), clinical documents (upload, analysis, review, prescriptions), resources (wards, beds, Lock--Confirm bookings, appointments), medicine and insurance (stock, sourcing, policies, claims) and notifications. A sixth module exposes a read-only FHIR facade. Modules share a relational store but not one another's internals, and they communicate through service calls or domain events.
+
+\begin{figure}[h]
+\centering
+\input{figures/tikz_architecture}
+\caption{MediAgent architecture. Solid arrows are synchronous calls; dashed arrows are asynchronous events. A request reaches a module only after authentication, the role check and the tenant or care-relationship check. Events are written as outbox rows in the same transaction as the state change, then delivered to consumers and fanned out to connected clients through Redis}\label{fig:architecture}
+\end{figure}
+
+\subsection{Tenancy, roles and patient records}\label{subsec:tenancy}
+
+Hospital-scoped rows (beds, wards, stock, staff, claims, configuration) carry a tenant identifier in a shared schema. Let $\tau(\cdot)$ give the tenant of a user or hospital-scoped resource, $\rho(u)$ the role of user $u$, $P(r,a)\in\{0,1\}$ the role--permission relation and $S(u)$ an explicitly granted system privilege. For a hospital-scoped resource $x$,
+\begin{equation}
+\mathrm{Auth}(u,x,a)=P\bigl(\rho(u),a\bigr)\wedge\bigl[\tau(u)=\tau(x)\vee S(u)\bigr].
+\label{eq:auth}
+\end{equation}
+Patients are deliberately not tenant-owned, because one patient may be treated by several hospitals. A patient-level record (reports, prescriptions, summaries and their FHIR views) is visible to the patient and to clinicians of a hospital that holds a care relationship with that patient, created by the hospital's staff. Every denial is written to the audit log by a separate writer, so that a rolled-back request cannot erase it and a denial issued while the request holds the database write lock cannot block on it.
+
+\subsection{Events, outbox and notification}\label{subsec:events}
+
+An event is written as an outbox row in the same transaction as the state change that causes it (for example \texttt{BED\_LOCKED}, \texttt{PRESCRIPTION\_CREATED}). A dispatcher in every server process claims unsent rows with a conditional update, delivers each to its consumers, each consumer in its own transaction, and only then marks the row delivered. A claim that is not completed within a timeout is reclaimed, so delivery is at least once; a per-consumer receipt with a uniqueness constraint makes repeated delivery harmless. Consumers include medicine sourcing, which reserves stock with a guarded decrement so that concurrent prescriptions cannot drive stock below zero, and notifications, which persist a notification row and fan the message out through Redis to whichever server process holds the user's WebSocket. For comparison the system can also run with a purely in-memory bus that publishes after commit (\emph{direct} mode), the design the outbox replaces.
+
+\subsection{FHIR-aligned interoperability}\label{subsec:fhir}
+
+A read-only facade exposes patients, diagnostic reports, observations, medication requests, appointments and coverage as FHIR R4B resources built and validated with the \texttt{fhir.resources} models, under the same authorisation as the native routes. This is structural validation of resource construction, not a conformance claim; profiles, terminology bindings and external exchange testing are outside the scope of this work.
+
+% =========================================================================
+\section{AI-Assisted Clinical Document Analysis}\label{sec:ai}
+% =========================================================================
+
+The pipeline converts an uploaded document into an advisory structured record through separate stages, so that a failure at one stage is detected rather than passed on as valid content (Fig.~\ref{fig:pipeline}). Uploads are checked for type, size and matching content signature. Text is taken directly from digital PDFs; scanned PDFs and images go to Tesseract OCR. The cleaned text is sent with a rubric, and optionally worked examples, to a locally hosted LLM constrained to a JSON schema (findings, summary, risk category). The response is validated; an invalid response is retried once and then recorded as a failure. The textual risk category maps to four ordinal classes, R0 (routine) to R3 (high). The record stays \emph{pending} until a clinician of a hospital with a care relationship accepts, revises or rejects it; patients see only reviewed results, and a clinician's queue is ordered by suggested risk. Model output has no path to bookings, prescriptions or permissions. The clinician review is a workflow that the system enforces and that we tested functionally: a result cannot reach a patient or another module before a clinician's decision. It has not been evaluated with clinicians, and we make no claim about how clinicians would use it.
+
+The model runs locally rather than through a hosted API, so no clinical text leaves the institution. We used Qwen2.5-14B-Instruct \cite{qwen2024qwen25} (Ollama build \texttt{qwen2.5:14b}, digest \texttt{7cdf5a0187d5}, 4-bit quantised) at temperature 0 with a fixed seed. It was selected over Llama~3 8B on 100 development reports before any test data were used (quadratic weighted kappa 0.88 versus 0.71). Two rubrics are used, one for emergency triage records and one for radiology reports; the few-shot configuration adds eight worked examples, two per class, drawn from the development split.
+
+\begin{figure}[h]
+\centering
+\input{figures/tikz_pipeline}
+\caption{Clinical-document pipeline. Failures at the acquisition or validation stage are recorded as failures and never become clinical content. Only a clinician's decision turns a pending suggestion into a decision-support record}\label{fig:pipeline}
+\end{figure}
+
+% =========================================================================
+\section{Concurrency-Safe Bed Reservation}\label{sec:booking}
+% =========================================================================
+
+For a bed $b$ and an overlapping interval $\omega$ the safety requirement is
+\begin{equation}
+N_{\mathrm{conf}}(b,\omega)\le 1,
+\label{eq:mutex}
+\end{equation}
+where $N_{\mathrm{conf}}$ counts valid confirmed reservations. Booking is also interactive: a patient may need minutes to confirm, and an abandoned attempt must not block a bed.
+
+The \emph{Lock--Confirm} protocol (Fig.~\ref{fig:lockconfirm}; the name refers to this workflow, not to classical two-phase locking) separates a short critical transition from a long hold. In Phase~1 the request moves the bed from \texttt{AVAILABLE} to \texttt{TEMPORARILY\_LOCKED} with a conditional update that succeeds only if the bed is still available, and in the same transaction writes a hold with expiry $t_{\mathrm{exp}}=t_a+\Delta_{\mathrm{TTL}}$ ($\Delta_{\mathrm{TTL}}=15$\,min by default). A partial unique index on active holds per bed backs this at the schema level. In Phase~2 a confirmation at $t_c$ succeeds only if the hold is still in its state and
+\begin{equation}
+t_c<t_a+\Delta_{\mathrm{TTL}},
+\label{eq:confirm}
+\end{equation}
+both checked by the same conditional update that commits it. A sweeper in every process expires overdue holds with a conditional update and returns their beds; the conditions make it safe for several sweepers to race each other and the confirming client. Optionally, a per-bed Redis mutex (SET NX with a lease) serialises entry to Phase~1 so that losers are turned away before reaching the database. The mutex is never held across the user's decision interval.
+
+The deployed configuration combines the Redis mutex with the database-validated transition. To learn which layer actually provides safety, the implementation can run each layer alone (Section~\ref{subsec:res-booking}).
+
+\begin{figure}[h]
+\centering
+\input{figures/tikz_lockconfirm}
+\caption{Lock--Confirm states. Every transition is a conditional update validated against the stored state, so a stale client, a duplicate request or a racing sweeper cannot make an invalid transition. \texttt{CONFIRMED} denotes a committed reservation, not physical occupancy}\label{fig:lockconfirm}
+\end{figure}
+
+% =========================================================================
+\section{Implementation and Evaluation Setting}\label{sec:implementation}
+% =========================================================================
+
+The backend is Python 3.12 with FastAPI, SQLAlchemy 2.1 over SQLite (WAL mode) and Redis~5; the client is a React~18 application with role dashboards and a WebSocket notification channel. Documents are parsed with \texttt{pypdf} and PyMuPDF, OCR uses Tesseract~5.5, and the LLM is served by Ollama~0.40 through LangChain. Passwords use bcrypt and sessions use JSON Web Tokens with separate access and refresh tokens. Several defects surfaced only under the experiments and were fixed before the reported runs; they are listed in Section~\ref{sec:discussion} because they bear on how such systems should be built.
+
+All experiments ran on one laptop (\HostCpu, \HostCores{} cores, \HostThreads{} threads, \HostRam\,GB RAM, Windows~11; NVIDIA RTX~3060 Laptop GPU with 6\,GB for model inference), with clients and servers on the same host. Multi-process configurations ran four independent single-process servers on separate ports, with clients spread across them as a load balancer would; we initially used a shared listening socket, which on this platform sporadically stranded accepted connections, so those runs were discarded. Every number in this paper is generated from the saved result files.
+
+\paragraph{Data.}
+All data are public and de-identified; no data were collected for this study (Table~\ref{tab:data}). The primary clinical cohort is the S1 dataset of Moon et al. \cite{moon2019ktas}: \KtasN{} adult emergency-department visits at a local (\KtasLocal) and a regional (\KtasRegional) Korean hospital, each with the KTAS level assigned by the triage nurse and a reference level assigned retrospectively by three triage experts. We render each visit as the record available at triage (chief complaint, age, sex, arrival mode, injury, mental status, pain and vital signs) and withhold everything recorded later (diagnosis, disposition, length of stay) as well as the nurse's level. KTAS levels map to the four classes as R3 = KTAS 1--2, R2 = 3, R1 = 4 and R0 = 5. The secondary cohort is the Indiana University chest radiograph report collection \cite{demnerfushman2016iu}: \IuCohort{} reports indexed by trained annotators with MeSH terms, after excluding reports without text (\IuNoText), without usable indexing (\IuNoIndex) and duplicates (\IuDup) from \IuRaw. Their R0--R3 labels come from a fixed rule over the human MeSH indexing, written and hashed before any model was run (R0 = indexed normal; R1 = chronic, incidental or device findings; R2 = findings usually warranting follow-up; R3 = potentially acute findings). This rule is ours and was not reviewed by a clinician, so the secondary cohort tests the pipeline on real narrative documents rather than clinical risk itself; the normal-versus-abnormal distinction (R0 versus the rest) depends only on the indexers. Both cohorts were split 60/10/30 into training, development and test sets, stratified by class with a fixed seed. For the system experiments, the beds are those of \PoolHospitals{} Indiana hospitals in the HHS hospital capacity dataset (final reporting week, 21 April 2024) and drug identities come from the FDA National Drug Code directory; accounts, stock and insurance policies are generated.
+
+The three sources of a triage level in the primary cohort did not see the same information. The automated methods saw only the structured record available at triage. The triage nurses saw the patient at the bedside, including appearance, distress and history that the record does not capture. The experts assigned the reference retrospectively from the medical record, which also contains information recorded after triage and may have included the nurses' own assessment. The reference is therefore the best available standard, not ground truth observed under the same conditions. This asymmetry favours the nurses: part of the gap between nurses and models reflects information the models never had, so the gap is an upper bound on what better modelling of the same record could close, and the nurses' agreement may be inflated if the experts saw their assessment. We therefore use the nurses as a reference point for current practice, not as a like-for-like contest, and compare the automated methods with one another on identical inputs.
+
+\begin{table}[h]
+\caption{Data used in the evaluation}\label{tab:data}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}p{0.25\textwidth}p{0.36\textwidth}p{0.30\textwidth}@{}}
+\toprule
+Source & Use & Reference standard \\
+\midrule
+Moon et al. 2019, S1 Data \cite{moon2019ktas} & Primary clinical cohort: \KtasN{} ED triage records, two hospitals & KTAS by three experts; nurse KTAS as comparator \\
+Indiana University radiology reports \cite{demnerfushman2016iu} & Secondary cohort: \IuCohort{} narrative reports; OCR sub-study & Human MeSH indexing, mapped by a fixed rule \\
+HHS Protect hospital capacity (Indiana) & 62 hospitals, 9,370 beds, 3,178 free; tenants and beds & --- \\
+FDA National Drug Code directory & Medicine identities in hospital stock & --- \\
+\botrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Clinical comparators and statistics.}
+On the primary cohort the deployed configuration (few-shot examples and JSON schema) was compared with three non-LLM methods fitted on the training split only: a rule over vital-sign thresholds and urgent or moderate complaint keywords, written from general triage practice and checked on the development split; TF-IDF features of the record with multinomial logistic regression; and BioBERT (\texttt{biobert-base-cased-v1.1}) \cite{lee2020biobert} fine-tuned for four epochs (learning rate $3\times10^{-5}$, batch 16, up to 512 tokens) with three seeds, the epoch and the reported seed chosen by development macro-F1. The nurses' own KTAS level at triage is the human comparator. Two ablations remove one pipeline component each: the worked examples (zero-shot, schema) and the schema (few-shot, free-form output parsed by the same validator). The model, prompts and rubric were fixed on the development split before any test record was processed, and no setting was changed after test results were seen. We report accuracy with Wilson 95\% intervals, macro precision, recall and F1, quadratic-weighted Cohen's $\kappa$ \cite{cohen1968kappa} with 2,000-sample bootstrap intervals, under- and over-triage counts (assigned class below or above the reference), non-adjacent errors and high-risk (R3) patients assigned R0 or R1. Paired comparisons with the deployed configuration use the exact McNemar test \cite{mcnemar1947} on per-record correctness.
+
+% =========================================================================
+\section{Results}\label{sec:results}
+% =========================================================================
+
+\subsection{Agreement with expert triage (RQ2)}\label{subsec:res-clinical}
+
+\emph{Setting.} The test split held \KtasEvalN{} visits (\KtasTestRZero{} R0, \KtasTestROne{} R1, \KtasTestRTwo{} R2, \KtasTestRThree{} R3). Every method assigned one of the four classes to every visit.
+
+\emph{Results.} Figure~\ref{fig:clinical} and Table~\ref{tab:clinical} show a clear separation between the nurses and every automated method. The nurses agreed with the experts on \KtasNurseAcc{} of visits ($\kappa$ \KtasNurseKappa). The deployed LLM configuration reached \KtasFewAcc{} (95\% CI \KtasFewAccLo--\KtasFewAccHi; $\kappa$ \KtasFewKappa, \KtasFewKappaLo--\KtasFewKappaHi), far below the nurses (McNemar $p$\,\KtasPNurse; \KtasPNurseB{} visits right only for the nurses, \KtasPNurseA{} only for the model). The LLM did not differ from the vital-sign rule ($p$\,=\,\KtasPRule) or from logistic regression ($p$\,=\,\KtasPLinear). Fine-tuned BioBERT was more accurate (\KtasBertAcc; $p$\,=\,\KtasPBert) but its weighted agreement was similar ($\kappa$ \KtasBertKappa); it never assigned the R0 class, and its accuracy ranged from \KtasBertAccMin{} to \KtasBertAccMax{} across seeds.
+
+The model's errors had a direction. It over-triaged \KtasFewOver{} visits and under-triaged \KtasFewUnder, whereas the nurses over-triaged \KtasNurseOver{} and under-triaged \KtasNurseUnder{} (Figure~\ref{fig:confusion}); most of the model's over-triage moved KTAS~4 patients into the R2 class. Of the \KtasTestRThree{} high-risk patients, the model recognised \KtasFewHighRecall{} as R3 and placed \KtasFewHighMiss{} in R0 or R1, against \KtasBertHighMiss{} for BioBERT and \KtasNurseHighMiss{} for the nurses. Neither pipeline component changed agreement measurably: without the worked examples accuracy was \KtasZeroAcc{} ($p$\,=\,\KtasPZero), and without the schema \KtasFreeAcc{} ($p$\,=\,\KtasPFree). No configuration produced an unusable output, so the schema's measured role here was to guarantee a well-formed record rather than to improve agreement. The pattern held at both hospitals ($\kappa$ \KtasLocalFewKappa{} at the local and \KtasRegionalFewKappa{} at the regional hospital, against \KtasLocalNurseKappa{} and \KtasRegionalNurseKappa{} for the nurses). Median model time was \KtasFewLatency\,s per record on the test laptop.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_clinical}
+\caption{Agreement with expert triage on the primary cohort. Every automated method, including the LLM pipeline in three configurations, falls in the same band, well below the triage nurses who assessed the same patients}\label{fig:clinical}
+\end{figure}
+
+\begin{table}[h]
+\caption{Agreement with expert triage, primary cohort (\KtasEvalN{} visits). Under and Over: assigned class below or above the reference; R3 missed: high-risk patients assigned R0 or R1}\label{tab:clinical}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Accuracy} & \multicolumn{2}{c}{Weighted $\kappa$} & Macro & & & R3 \\
+\cmidrule{2-3}\cmidrule{4-5}
+Method & & 95\% CI & & 95\% CI & F1 & Under & Over & missed \\
+\midrule
+Triage nurses & \KtasNurseAcc & {\KtasNurseAccLo--\KtasNurseAccHi} & \KtasNurseKappa & {\KtasNurseKappaLo--\KtasNurseKappaHi} & \KtasNurseMacroF & \KtasNurseUnder & \KtasNurseOver & \KtasNurseHighMiss \\
+BioBERT (fine-tuned) & \KtasBertAcc & {\KtasBertAccLo--\KtasBertAccHi} & \KtasBertKappa & {\KtasBertKappaLo--\KtasBertKappaHi} & \KtasBertMacroF & \KtasBertUnder & \KtasBertOver & \KtasBertHighMiss \\
+TF-IDF + logistic reg. & \KtasLinearAcc & {\KtasLinearAccLo--\KtasLinearAccHi} & \KtasLinearKappa & {\KtasLinearKappaLo--\KtasLinearKappaHi} & \KtasLinearMacroF & \KtasLinearUnder & \KtasLinearOver & \KtasLinearHighMiss \\
+Vital-sign / keyword rule & \KtasRuleAcc & {\KtasRuleAccLo--\KtasRuleAccHi} & \KtasRuleKappa & {\KtasRuleKappaLo--\KtasRuleKappaHi} & \KtasRuleMacroF & \KtasRuleUnder & \KtasRuleOver & \KtasRuleHighMiss \\
+\midrule
+LLM few-shot + schema$^{*}$ & \KtasFewAcc & {\KtasFewAccLo--\KtasFewAccHi} & \KtasFewKappa & {\KtasFewKappaLo--\KtasFewKappaHi} & \KtasFewMacroF & \KtasFewUnder & \KtasFewOver & \KtasFewHighMiss \\
+LLM zero-shot + schema & \KtasZeroAcc & {\KtasZeroAccLo--\KtasZeroAccHi} & \KtasZeroKappa & {\KtasZeroKappaLo--\KtasZeroKappaHi} & \KtasZeroMacroF & \KtasZeroUnder & \KtasZeroOver & \KtasZeroHighMiss \\
+LLM few-shot, free-form & \KtasFreeAcc & {\KtasFreeAccLo--\KtasFreeAccHi} & \KtasFreeKappa & {\KtasFreeKappaLo--\KtasFreeKappaHi} & \KtasFreeMacroF & \KtasFreeUnder & \KtasFreeOver & \KtasFreeHighMiss \\
+\botrule
+\end{tabular*}
+\footnotetext{$^{*}$Deployed configuration.}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_confusion}
+\caption{Confusion matrices on the primary cohort. The model spreads cases across neighbouring classes, mostly upwards; the nurses' matrix is close to diagonal}\label{fig:confusion}
+\end{figure}
+
+\subsection{Radiology reports and text acquisition}\label{subsec:res-iu}
+On the \IuEvalN{} radiology test reports (\IuEvalRZero{} R0, \IuEvalROne{} R1, \IuEvalRTwo{} R2, \IuEvalRThree{} R3), the deployed configuration reached an accuracy of \IuFewAcc{} (95\% CI \IuFewAccLo--\IuFewAccHi; $\kappa$ \IuFewKappa) against the indexing-derived labels. Fine-tuned BioBERT was more accurate (\IuBertAcc, $\kappa$ \IuBertKappa; McNemar $p$\,\IuPBert, \IuPBertA{} versus \IuPBertB{} discordant reports), and so was the rule (\IuRuleAcc, $\kappa$ \IuRuleKappa; $p$\,\IuPRule). Without worked examples the model reached \IuZeroAcc{} ($p$\,=\,\IuPZero). The deployed model's errors were mostly under-triage (\IuFewUnder{} reports, against \IuFewOver{} over-triaged) and almost all to an adjacent class (\IuFewNonAdj{} non-adjacent errors, against \IuBertNonAdj{} for BioBERT and \IuRuleNonAdj{} for the rule). It placed \IuFewHighHit{} of the \IuEvalRThree{} potentially acute reports in R3, as many as the rule (\IuRuleHighHit) and more than BioBERT (\IuBertHighHit) or the zero-shot configuration (\IuZeroHighHit), and none in R0 or R1; with \IuEvalRThree{} such reports this difference is indicative only. For normal versus abnormal, which depends only on the indexers, its sensitivity was \IuFewSens{} and specificity \IuFewSpec.
+
+In the OCR sub-study, \OcrDigitalN{} test reports were each rendered as a digital PDF, a clean scan and a degraded scan. The pipeline read every digital PDF without OCR and routed every scan to OCR (\OcrScanRouted{} and \OcrDegradedRouted{} of \OcrScanN). Mean character error rates were \OcrScanCer{} for clean and \OcrDegradedCer{} for degraded scans (95th percentile \OcrScanCerHi{} and \OcrDegradedCerHi). The model's class was the same as for the digital version in \OcrScanSame{} and \OcrDegradedSame{} of reports.
+
+\subsection{Concurrent bed reservation}\label{subsec:res-booking}
+
+\emph{Setting.} \Patients{} virtual patients each ran the full protocol (hold, then confirm) once, all starting together, driven by k6. In the \emph{listing} workload a patient chose one of \PoolHospitals{} real hospitals in proportion to its reported free beds (\PoolBeds{} in total), listed free beds, took one at random and, on a 409, refreshed and retried up to five times. In the \emph{hot-spot} workload every patient targeted one of \HotBeds{} beds at one hospital with no retry. Ten coordination conditions were run five times each on a fresh database. Conflicting confirmations were counted afterwards from the database as confirmed bookings beyond the number of distinct confirmed beds.
+
+\emph{Results.} Figure~\ref{fig:conflicts} and Table~\ref{tab:booking} show the outcome. Without coordination the race was frequent: \ListNoneFourMean{} conflicting confirmations per run in the listing workload with four processes and \HotNoneFourMean{} in the hot-spot workload. A process-local lock prevented every conflict with one process but not with four (\ListLocalFourMin--\ListLocalFourMax{} and \HotLocalFourMin--\HotLocalFourMax{} per run), because each process had its own lock. The Redis mutex alone, with its default 5\,s lease, prevented conflicts in the hot-spot workload but not in the listing workload (\ListRedisFourMin--\ListRedisFourMax{} per run). Repeating the listing runs with a 60\,s lease removed them all, which identifies the cause: under load the critical section, mostly waiting for the database write lock (median hold \ListRedisFourHold\,ms, 95th percentile \ListRedisFourHoldHi\,ms), outlived the lease, and a second request entered while the first was still inside. In the hot-spot workload the same critical section was short (median hold \HotRedisFourHold\,ms), well within the lease, which is why the same mutex let no conflict through there. The longer lease diagnoses the failure but is not a remedy: it only moves the threshold, since any pause longer than the lease (a slow disk, a scheduling stall or a network partition) reopens the window, and a process whose lease has expired cannot tell that it has lost the lock unless the protected write is itself checked \cite{gray1989leases}. Every condition that validated the transition in the database (a single transaction, the conditional update, the unique index, or the mutex combined with the conditional update) produced no conflicting confirmation in any run of either workload. No run had a server error, and no hold was left unresolved.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_conflicts}
+\caption{Conflicting bed confirmations by coordination mechanism, \Patients{} concurrent patients, five runs each. Red bars mark conditions that produced conflicts in at least one run. Only mechanisms that validate the transition in the database were conflict-free in both workloads}\label{fig:conflicts}
+\end{figure}
+
+\begin{table}[h]
+\caption{Bed reservation under concurrency (\Patients{} patients; mean of five runs, range in brackets). Hold latency is the median time from a patient's first request to an acquired hold; lock is the median mutex acquisition time}\label{tab:booking}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Listing (\PoolBeds{} beds)} & \multicolumn{2}{c}{Hot spot (\HotBeds{} beds)} \\
+Coordination (processes) & Conflicts & Hold (ms) & Conflicts & Hold (ms) \\
+\midrule
+None (1) & \ListNoneOneMean{} [\ListNoneOneMin--\ListNoneOneMax] & \ListNoneOneHold & \HotNoneOneMean{} [\HotNoneOneMin--\HotNoneOneMax] & \HotNoneOneHold \\
+Local lock (1) & \ListLocalOneMean & \ListLocalOneHold & \HotLocalOneMean & \HotLocalOneHold \\
+None (4) & \ListNoneFourMean{} [\ListNoneFourMin--\ListNoneFourMax] & \ListNoneFourHold & \HotNoneFourMean{} [\HotNoneFourMin--\HotNoneFourMax] & \HotNoneFourHold \\
+Local lock (4) & \ListLocalFourMean{} [\ListLocalFourMin--\ListLocalFourMax] & \ListLocalFourHold & \HotLocalFourMean{} [\HotLocalFourMin--\HotLocalFourMax] & \HotLocalFourHold \\
+Redis mutex, 5\,s lease (4) & \ListRedisFourMean{} [\ListRedisFourMin--\ListRedisFourMax] & \ListRedisFourHold & \HotRedisFourMean & \HotRedisFourHold \\
+Redis mutex, 60\,s lease (4) & \ListRedisLongFourMean & \ListRedisLongFourHold & \HotRedisLongFourMean & \HotRedisLongFourHold \\
+Single transaction (4) & \ListTxFourMean & \ListTxFourHold & \HotTxFourMean & \HotTxFourHold \\
+Conditional update (4) & \ListCasFourMean & \ListCasFourHold & \HotCasFourMean & \HotCasFourHold \\
+Unique index (4) & \ListUniqueFourMean & \ListUniqueFourHold & \HotUniqueFourMean & \HotUniqueFourHold \\
+Redis + conditional update (4) & \ListRedisCasFourMean & \ListRedisCasFourHold & \HotRedisCasFourMean & \HotRedisCasFourHold \\
+\botrule
+\end{tabular*}
+\end{table}
+
+Liveness and failure behaviour were tested separately. With a \RecTtl\,s hold time, all \RecBeds{} abandoned holds were released by the sweeper, none before its expiry, a median of \RecDelayMed\,s and at most \RecDelayMax\,s after it (sweep interval 1\,s); all \RecStale{} late confirmations were rejected, and all \RecBeds{} beds were then booked by other patients. In \RaceN{} confirmations timed to arrive within 150\,ms either side of their hold's expiry, racing a sweeper running every 200\,ms, \RaceOk{} succeeded and \RaceRejected{} were rejected, with \RaceBad{} inconsistent or unresolved outcomes. When Redis was killed during a burst of 1,000 requests for 100 beds, the mutex-only mode fell back to its process-local lock and produced \OutageRedisMin--\OutageRedisMax{} conflicting confirmations per run, whereas the combined mode produced none in \OutageReps{} runs.
+
+\subsection{Authorisation}\label{subsec:res-security}
+
+\emph{Threat model.} The adversary is an authenticated user of one hospital (a patient, doctor, staff member or hospital administrator) who sends arbitrary well-formed requests to the API, including requests that name another hospital's resources or another patient's records, or a client without valid credentials (a missing, malformed, forged or wrong-type token, or a self-registration that requests a privileged role). Out of scope are a compromised server, database or signing key, stolen valid credentials, the system-administrator account itself, network attacks below TLS, denial of service, and injection or client-side attacks; these need an independent security assessment.
+
+\emph{System privilege.} The term $S(u)$ in Eq.~\ref{eq:auth} is held only by the system-administrator role, which exists for platform operations such as creating a hospital and is the only role allowed to act across hospitals. The account is created at installation; the tests confirmed that it cannot be obtained by self-registration or with a token whose signature is forged. The cross-tenant tests therefore cover every other role, and misuse of this one is outside the threat model; in deployment it should be held by few people and protected by stronger authentication than the other roles.
+
+\emph{Test generation.} Tests were generated from the system's own definitions rather than written route by route: role tests from the permission table (every action paired with every role that lacks it), cross-tenant tests from the \SecOps{} hospital-scoped operations crossed with \SecPairs{} pairs of real hospitals drawn with a fixed seed, and route coverage from the routes the application publishes in its OpenAPI description, so that a route added without a test fails the run.
+
+\emph{Setting.} Each test was paired with a positive control, the same request by an entitled actor, so that a block could not simply reflect an operation that would fail anyway. Cross-tenant tests ran each of \SecOps{} hospital-scoped operations across \SecPairs{} pairs of real hospitals, with the authorised role acting on the other hospital, and compared database state before and after each attempt. Role tests tried every action in the permission table with every role that lacks it, 25 times each. Patient-record tests used clinicians without a care relationship and other patients against native and FHIR routes. Authentication tests used missing, malformed, forged and wrong-type tokens. A coverage check failed the run if any of the \SecRoutes{} routes was neither tested nor exempt with a stated reason.
+
+\emph{Results.} All tests passed (Table~\ref{tab:security}): \SecCrossPass/\SecCrossN{} cross-tenant attempts were blocked with no change of state, \SecRbacPass/\SecRbacN{} role violations were rejected, \SecPatientPass/\SecPatientN{} patient-record attempts without entitlement were refused, and every positive control succeeded. \SecTested{} routes were tested directly and the remaining public or self-scoped routes were exempt with reasons; \SecUntested{} were untested. These tests found two defects during development, a deadlock in denial auditing and a server error on a duplicate stock item, both fixed before the reported run.
+
+\begin{table}[h]
+\caption{Authorisation tests over the HTTP API. Every negative test has a positive control}\label{tab:security}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcc@{}}
+\toprule
+Test group & Unauthorised attempts blocked & Controls succeeded \\
+\midrule
+Cross-tenant, hospital-scoped operations & \SecCrossPass/\SecCrossN & \SecCrossCtrlPass/\SecCrossCtrlN \\
+Role permissions & \SecRbacPass/\SecRbacN & \SecRbacCtrlPass/\SecRbacCtrlN \\
+Patient records (native and FHIR) & \SecPatientPass/\SecPatientN & \SecPatientCtrlPass/\SecPatientCtrlN \\
+Authentication & \SecAuthPass/\SecAuthN & \SecAuthCtrlPass/\SecAuthCtrlN \\
+Indirect paths & \SecIndirectPass/\SecIndirectN & \SecIndirectCtrlPass/\SecIndirectCtrlN \\
+\botrule
+\end{tabular*}
+\end{table}
+
+\subsection{Cross-module workflows and events}\label{subsec:res-events}
+
+\emph{Setting.} Two workflows ran through the API while each patient held a WebSocket: \EvRunsBed{} bed holds (\texttt{BED\_LOCKED} $\rightarrow$ notification) and \EvRunsRx{} prescriptions (\texttt{PRESCRIPTION\_CREATED} $\rightarrow$ medicine sourcing $\rightarrow$ \texttt{MEDICINE\_SOURCED} $\rightarrow$ notification), 20 at a time. Three configurations were compared: an in-memory bus in one process; the same bus in four processes; and the outbox with Redis fan-out in four processes. Consumer latency is the time from publication to the start of a consumer; it includes queueing.
+
+\emph{Results.} All workflow runs succeeded in every configuration, and every event reached its consumers in the process that produced it (Figure~\ref{fig:events}). Delivery to users differed. With four processes the in-memory bus reached the patient's socket for only \EvMemFourWsBed{} of \EvRunsBed{} bed holds and \EvMemFourWsRx{} of \EvRunsRx{} sourcing results, because a process can notify only the sockets it holds; the outbox with Redis fan-out reached all \EvOutboxWsBed{} and \EvOutboxWsRx. Consumer latency was of the order of seconds in every configuration under this load (median \EvMemOneBedMed\,ms in one process, \EvOutboxBedMed\,ms with the outbox), dominated by queueing behind one consumer thread per process and database writes, not by the bus. In the crash test the server was killed abruptly during a burst of holds and restarted. Each design was crashed in \CrashReps{} separate runs, and the number of holds committed before the kill varied between runs (\CrashDirectMin--\CrashDirectMax{} for the in-memory bus, \CrashOutboxMin--\CrashOutboxMax{} for the outbox), so the two designs have different totals. In the in-memory runs, \CrashDirectCommitted{} holds were committed in total and the notifications of \CrashDirectLost{} of them were never delivered, with losses in \CrashDirectRunsLost{} of the \CrashReps{} runs. In the outbox runs, \CrashOutboxCommitted{} holds were committed in total and the notifications of all \CrashOutboxCommitted{} were delivered after restart, with \CrashOutboxDup{} duplicate effects. When the notification consumer was made to fail on every event, all \FaultN{} bookings, confirmations and prescriptions still committed, \FaultFailures{} failures were recorded, and medicine sourcing completed for all \FaultOrders{} prescriptions.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_events}
+\caption{Event delivery. Left: share of bed-hold notifications and medicine-sourcing results that reached the patient's open socket. With four processes the in-memory bus reaches only users connected to the process that produced the event. Right: committed holds whose event was delivered when the server was killed mid-burst and restarted, summed over five runs per design}\label{fig:events}
+\end{figure}
+
+\subsection{Load}\label{subsec:res-load}
+
+\emph{Setting.} k6 drove a closed-loop mix over the four-process deployment with the deployed lock mode (bed listings 30\%, hospital directory 15\%, availability 15\%, a patient's reports 10\%, stock 10\%, notifications 10\%, and a list--hold--cancel booking path 10\%), with a mean think time of 0.1\,s. Each level ran for 60\,s after a 15\,s ramp, three times on a fresh database. The LLM was off; analysis is asynchronous and does not sit on these request paths.
+
+\emph{Results.} Throughput was already at its ceiling at 100 virtual users, \LoadLowRps{} requests/s, and stayed there: \LoadMidRps{} at 500 and \LoadHighRps{} at 1,000 (Fig.~\ref{fig:load}). Additional users therefore only queued: median response time rose from \LoadLowMed\,ms to \LoadMidMed{} and \LoadHighMed\,ms, and the 95th percentile from \LoadLowPninefive{} to \LoadHighPninefive\,ms. Error rates stayed at or below \LoadMidErr. No acceptance threshold was set in advance, so we report the curve rather than a pass or fail; the single SQLite writer and a laptop host bound this configuration.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_load}
+\caption{Load test, mean of three runs per level. Left: response-time percentiles. Right: throughput, with range across runs. Throughput saturated by 100 virtual users; further load raised latency}\label{fig:load}
+\end{figure}
+
+% =========================================================================
+\section{Discussion}\label{sec:discussion}
+% =========================================================================
+
+\subsection{What the clinical result means (RQ2)}\label{subsec:disc-clinical}
+Every automated method we tried, from a hand-written rule to a fine-tuned encoder and a 14-billion-parameter LLM in three configurations, landed in the same band of agreement with expert triage ($\kappa$ \KtasLinearKappa--\KtasFewKappa), while the nurses who triaged the same patients reached \KtasNurseKappa. We cannot separate two explanations: the nurses saw the patient, with information the record lacks (Section~\ref{sec:implementation}), and the record may be close to the ceiling of what text alone supports, since a rule and a model trained on \KtasTrainN{} records did as well as the LLM. Either way, prompt engineering did not close the gap. Removing the worked examples or the schema did not change agreement, so the pipeline's components buy reliability of form, every output a valid record, rather than clinical competence. The radiology cohort points the same way from a different direction: there the labels follow a fixed rule over indexing, a fine-tuned encoder learned them clearly better than the LLM, and the LLM's one advantage, flagging more of the few acute reports, rests on too few cases to rely on. On neither cohort was the large general model the strongest component, and on rendered scans OCR changed almost no model output, so the limiting stage was interpretation, not text acquisition.
+
+Our numbers sit where the closest published work would lead one to expect. Masanneck et al.\ found GPT-4-based ChatGPT at $\kappa\approx0.67$ against professional raters on vignettes, with a tendency to over-triage \cite{masanneck2024triage}; our local model over-triaged as well, on unedited records and against a reference that included KTAS~1--2. Over-triage is the safer error, but it still costs emergency capacity, and the model placed \KtasFewHighMiss{} high-risk patients in a low class. For autonomous triage this would be unacceptable.
+
+For the architecture the result is a justification rather than an embarrassment. MediAgent never lets model output change a booking, a prescription or a patient's view without a clinician's decision (DO7), uses the suggested risk only to order a review queue, and records invalid output as a failure. Because the model sits behind that gate and behind a schema, it can be replaced by a better one without touching the rest of the system, and the benchmark here, built from public data with fixed splits, lets any replacement be compared on the same records. At a median of \KtasFewLatency\,s per record on a laptop GPU the pipeline suits queued document review, not bedside triage.
+
+
+\subsection{Where safety comes from (RQ3)}\label{subsec:disc-booking}
+The concurrency results change what the architecture should claim. The appealing design, a distributed lock in front of the database, was not by itself safe: its lease expired while the protected work was still waiting for the database, the standard hazard of leases \cite{gray1989leases}, and when Redis disappeared its fallback lock protected one process only. What made booking safe in every run, including the outage, was the database refusing an invalid transition: a conditional update, a unique index or a serialised transaction. The mutex remains useful as admission control, turning losers away before they reach the database, but correctness has to be anchored where the state lives. The time-bounded persistent hold is what makes the interactive flow workable: it lets a patient take minutes without any lock being held, and its expiry recovered every abandoned bed within about a second of its deadline. One caution generalises: on SQLite, whose single writer serialises transactions, a single transaction was also safe, but with the row-level concurrency of a server database the same code would need the conditional update or the constraint.
+
+\subsection{Events that survive failure (RQ1)}\label{subsec:disc-events}
+Publishing after commit from memory is simple and looked adequate in one process. It failed twice once the deployment became realistic: with several processes, notifications for users connected to another process disappeared, and after a crash, committed bookings were left without their consequences. Writing the event in the same transaction as the state and delivering it at least once with idempotent consumers removed both failures at the cost of more database writes; the measured consumer latency, about a second under this load, comes mostly from one consumer thread per process and could be reduced with more consumers or a dedicated broker. For hospital workflows, where a missing notification can mean a missed bed or an unsourced medicine, durability matters more than latency.
+
+\subsection{Organisational boundaries (RQ4)}\label{subsec:disc-security}
+Testing tenant and role checks separately, with controls, over every route is what gives the result weight: a correctly assigned role never sufficed to act on another hospital's resources. Patients are not hospital-owned, so their records cannot rely on the tenant predicate; care relationships provide the boundary instead. The shared-schema design still depends on every query applying the predicate; route-complete tests in continuous integration and independent security assessment remain necessary before deployment.
+
+\subsection{Capacity (RQ5)}\label{subsec:disc-load}
+The deployment saturated at about \LoadLowRps{} requests/s on a laptop, bounded by SQLite's single writer and by sharing the host with the load generator. The architecture does not depend on SQLite, and moving to a server database would raise the ceiling, but it would also change the concurrency picture as noted above, which is why the safety argument rests on conditional updates and constraints that carry over.
+
+\subsection{Lessons for building such systems}\label{subsec:lessons}
+Several defects appeared only under the experiments, none of them visible in unit tests, which all passed: a deadlock between a thread pool and a bounded connection pool under a burst; an audit write that blocked on the database write lock held by its own request; a Redis protocol mismatch that silently downgraded the lock to a local one; and another service on the default port that answered health checks. Each now fails the experiments loudly, and each is a general lesson for testing such systems under load.
+
+% =========================================================================
+\section{Limitations}\label{sec:limitations}
+% =========================================================================
+
+The clinical evaluation is retrospective and offline. The primary cohort comes from two Korean hospitals and \KtasEvalN{} test visits, so its intervals are several points wide and it may not transfer to other populations or triage systems. The expert reference was assigned retrospectively with the full chart, while the methods saw only the record at triage; the nurses saw the patient, so the comparison with them is not symmetric. We tested one locally hosted model, chosen over one alternative on development data, and no hosted model, because clinical text was to stay on site; larger or newer models may agree better \cite{nowak2025openweights}. The secondary cohort's labels come from our own rule over human indexing and were not reviewed by a clinician, and the scanned documents of the OCR sub-study were rendered from report text rather than scanned from paper. The clinician-review step was implemented and tested functionally but not studied with clinicians, so its effect on decisions, workload and automation bias is unknown.
+The system experiments ran on one laptop with SQLite and four server processes, with clients on the same host; absolute latencies and throughput will differ on server hardware and with a server database. Concurrency results cover two workloads of 1,000 patients and the failure modes tested here, not all interleavings, network partitions or multi-region deployment. Authorisation tests cover every route but not every combination of inputs, and are not a substitute for independent security assessment. Accounts, stock and policies are generated test values, and the FHIR facade is validated structurally, not for conformance. The system has not been used in clinical practice.
+
+% =========================================================================
+\section{Conclusion}\label{sec:conclusion}
+% =========================================================================
+
+MediAgent shows that the safety properties a multi-tenant hospital system needs can be built and measured together, and that the measurement changes the design. Conflicting bed confirmations stopped only when the database itself refused invalid transitions; a lease-based lock in front of it was not enough. Notifications survived multiple processes and a crash only once events were written with the state they describe. Tenant, role and care-relationship rules held on every route. On real emergency records, a locally hosted LLM agreed with expert triage no better than simple baselines and far below triage nurses, which is precisely why its output in MediAgent remains a suggestion that a clinician must accept. The code, data processing and results are released so that each of these findings, and any future model placed behind the same gate, can be checked on the same public data.
+
+% =========================================================================
+\backmatter
+% =========================================================================
+
+\bmhead{Acknowledgements}
+We thank the authors of the datasets used here for making them publicly available: Moon and colleagues for the triage data, the Indiana University and National Library of Medicine teams for the radiology reports, and the U.S. Department of Health and Human Services and Food and Drug Administration for the hospital capacity and drug data.
+% AUTHOR INPUT REQUIRED: add any further acknowledgements.
+
+\section*{Declarations}
+
+\bmhead{Funding}
+% AUTHOR INPUT REQUIRED: funding sources and grant numbers, or the statement below.
+This research did not receive any specific grant from funding agencies in the public, commercial or not-for-profit sectors.
+
+\bmhead{Competing interests}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\bmhead{Ethics approval and consent to participate}
+This study used only publicly available, de-identified datasets released by their custodians for research \cite{moon2019ktas,demnerfushman2016iu}; no data were collected from human participants for this study, no attempt was made to re-identify any individual, and ethics approval and informed consent were therefore not required.
+
+\bmhead{Consent for publication}
+Not applicable.
+
+\bmhead{Data availability}
+The clinical datasets are publicly available from their original publishers: the triage records as S1 Data of Moon et al. \cite{moon2019ktas} (CC BY 4.0) and the radiology reports from the U.S. National Library of Medicine \cite{demnerfushman2016iu}. The hospital capacity data (HHS, healthdata.gov, dataset anag-cw7u) and the National Drug Code directory (openFDA) are public. Derived splits, labelling rules, prompts, raw model outputs and all result files are released with the code \cite{wilkinson2016fair}.
+
+\bmhead{Materials availability}
+Not applicable.
+
+\bmhead{Code availability}
+The source code, experiment scripts, prompts, raw model outputs and result files are available at \url{\RepoURL}.
+
+\bmhead{Author contributions}
+All authors contributed to the conception and design of the study, the implementation of the system and the experiments, the analysis and the writing of the manuscript. All authors read and approved the final manuscript.
+
+\bmhead{Use of AI tools}
+During this work the authors used Claude (Anthropic), an AI assistant, to help write and debug the software, the experiment and analysis scripts, and to draft and edit the text of the manuscript. The authors reviewed and edited all of its output, checked every reported number against the result files, and take full responsibility for the content of this article.
+
+\bibliography{references}
+
+\end{document}

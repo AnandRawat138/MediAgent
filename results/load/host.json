@@ -1,0 +1,8 @@
+{
+  "os": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.7",
+  "cpu": "AMD Ryzen 9 5900HX with Radeon Graphics",
+  "cores": "8",
+  "threads": "16",
+  "ram_gb": "15.4"
+}

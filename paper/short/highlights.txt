@@ -1,0 +1,6 @@
+Highlights
+- Database-validated transitions, not locks, prevented double bed booking
+- A lease-based Redis mutex alone let conflicting confirmations through
+- A transactional outbox delivered every event across processes and a crash
+- Local LLM triage matched simple baselines but fell far below triage nurses
+- The whole evaluation is reproducible on public clinical and hospital data

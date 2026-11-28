@@ -1,0 +1,60 @@
+%% Title page for the online submission form (not part of the anonymised manuscript).
+\documentclass{singlecol-new}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\makeatletter
+\JOURNALNAME{\TEN{\it Int. J. Healthcare Technology and Management, Vol. x, No. x, xxxx\hfill\thepage}}
+\makeatother
+\newcommand{\fillin}[1]{{\color{red}[#1]}}
+
+\begin{document}
+\setcounter{page}{1}
+\LRH{A. Agarwal et~al.}
+\RRH{Where does safety come from?}
+\VOL{x}
+\ISSUE{x}
+\PUBYEAR{xxxx}
+\thispagestyle{empty}
+\CLline
+\subtitle{}
+
+\title{%%TITLE%%}
+
+\authorA{Ananya Agarwal}
+\affA{Department of Computer Science and Engineering,\\ PSIT, Kanpur, India\\ Email: \fillin{email}}
+
+\authorB{Anandi Singh}
+\affB{Department of Computer Science and Engineering,\\ PSIT, Kanpur, India\\ Email: \fillin{email}}
+
+\authorC{Anand Rawat*}
+\affC{Department of Computer Science and Engineering,\\ PSIT, Kanpur, India\\ Email: anandrawat\_yzack@ieee.org\\ *Corresponding author}
+
+\begin{abstract}
+%%ABSTRACT%%
+\end{abstract}
+
+\KEYWORD{%%KEYWORDS%%}
+
+\REF{to this paper should be made as follows: Agarwal, A., Singh, A. and Rawat, A. (xxxx) `Where does safety come from? A multi-hospital information system with clinician-reviewed artificial intelligence triage, evaluated on public data', {\it Int. J. Healthcare Technology and Management}, Vol. x, No. x, pp.xxx--xxx.}
+
+\begin{bio}
+Ananya Agarwal is with the Department of Computer Science and Engineering, PSIT, Kanpur, India. \fillin{About 100 words: degree and programme, current position, research interests and role in this work.}\vs{9}
+
+\noindent Anandi Singh is with the Department of Computer Science and Engineering, PSIT, Kanpur, India. \fillin{About 100 words: degree and programme, current position, research interests and role in this work.}\vs{9}
+
+\noindent Anand Rawat is with the Department of Computer Science and Engineering, PSIT, Kanpur, India, and is the corresponding author. \fillin{About 100 words: degree and programme, current position, research interests and role in this work.}
+\end{bio}
+
+\maketitle
+
+\section*{Acknowledgements}
+We thank the custodians of the public datasets used here: Moon and colleagues, the Indiana University and US National Library of Medicine teams, and the US Department of Health and Human Services and Food and Drug Administration.
+
+\section*{Code availability}
+The source code, experiment scripts, prompts, raw model outputs and result files are available at \url{%%REPO%%}.
+
+\section*{Declarations}
+All authors declare that they have no conflicts of interest. This research did not receive any specific grant from funding agencies in the public, commercial or not-for-profit sectors.
+
+\end{document}

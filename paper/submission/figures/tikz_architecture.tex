@@ -1,0 +1,29 @@
+% Shared by all manuscript versions.
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize, x=1mm, y=1mm,
+  box/.style={draw, rounded corners=3pt, align=center, minimum height=9mm, inner sep=2pt, line width=0.7pt},
+  client/.style={box, draw=mdblue, fill=mdblue!10},
+  gate/.style={box, draw=mdviolet, fill=mdviolet!10},
+  mod/.style={box, draw=mdaqua!80!black, fill=mdaqua!12},
+  infra/.style={box, draw=mdgrey!90!black, fill=mdgrey!14},
+  arr/.style={-{Latex[length=2mm]}, thick, draw=black!75},
+  evt/.style={-{Latex[length=2mm]}, thick, dashed, draw=mdorange}]
+\node[client, text width=115mm] (clients) at (59,0) {\textbf{Role-specific web clients}: patient, doctor, hospital staff, administrator};
+\node[gate, text width=115mm] (api) at (59,-13) {\textbf{API layer}: authentication (JWT) $\rightarrow$ role permission $\rightarrow$ tenant predicate / care relationship $\rightarrow$ module route};
+\node[mod, text width=18.5mm] (docs) at (10.5,-28) {Clinical\\documents\\(OCR, LLM)};
+\node[mod, text width=18.5mm] (core) at (34.75,-28) {Core\\services\\(users)};
+\node[mod, text width=18.5mm] (med) at (59,-28) {Medicine\\and\\insurance};
+\node[mod, text width=18.5mm] (res) at (83.25,-28) {Beds\\and\\appointments};
+\node[mod, text width=18.5mm] (fhir) at (107.5,-28) {FHIR R4B\\facade};
+\node[infra, text width=63mm] (db) at (33,-46) {\textbf{Relational store}\\(state and outbox rows, one transaction)};
+\node[infra, text width=19.5mm] (redis) at (83.25,-46) {\textbf{Redis}\\(mutex, fan-out)};
+\node[infra, text width=17.5mm] (notif) at (108,-46) {\textbf{Notification}\\service};
+\draw[arr] (clients) -- (api);
+\foreach \m in {docs,core,med,res,fhir} \draw[arr] (api.south -| \m.north) -- (\m.north);
+\foreach \m in {docs,core,med} \draw[arr] (\m.south) -- (\m.south |- db.north);
+\draw[arr] ([xshift=-7mm]res.south) -- ++(0,-4) -| (62,-41.5);
+\draw[arr] (res.south) -- (redis.north);
+\draw[evt] (db.east) -- (redis.west);
+\draw[evt] (redis.east) -- (notif.west);
+\draw[evt] (notif.east) -- ++(4,0) |- (clients.east);
+\end{tikzpicture}}

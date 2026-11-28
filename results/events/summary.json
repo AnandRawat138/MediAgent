@@ -1,0 +1,309 @@
+{
+  "configs": [
+    {
+      "name": "memory_1w",
+      "workers": 1,
+      "durability": "direct",
+      "fanout": "memory",
+      "http_ok": {
+        "bed": 500,
+        "rx": 200
+      },
+      "runs": {
+        "bed": 500,
+        "rx": 200
+      },
+      "ws_received": {
+        "bed": 500,
+        "rx_created": 200,
+        "rx_sourced": 200
+      },
+      "e2e_ms": {
+        "bed": {
+          "median": 2131.628155708313,
+          "p95": 2555.5822610855103
+        },
+        "rx_created": {
+          "median": 2008.046269416809,
+          "p95": 2516.1678671836853
+        },
+        "rx_sourced": {
+          "median": 2543.460249900818,
+          "p95": 3531.3665866851807
+        }
+      },
+      "consumer_latency_ms": {
+        "PRESCRIPTION_CREATED->medicine-sourcing": {
+          "n": 200,
+          "median": 1990.5316829681396,
+          "p95": 2502.9903888702393
+        },
+        "PRESCRIPTION_CREATED->notifications": {
+          "n": 200,
+          "median": 1990.5316829681396,
+          "p95": 2502.9903888702393
+        },
+        "MEDICINE_SOURCED->notifications": {
+          "n": 200,
+          "median": 533.3136320114136,
+          "p95": 1021.9778776168823
+        },
+        "BED_LOCKED->notifications": {
+          "n": 500,
+          "median": 2068.9514875411987,
+          "p95": 2499.4317054748535
+        }
+      },
+      "receipts": 1100,
+      "failures": 0,
+      "notifications": 1100,
+      "sourcing_orders": 200,
+      "sourcing_reserved": 200,
+      "prescriptions": 200,
+      "holds": 500,
+      "outbox_rows": 0,
+      "outbox_undelivered": 0
+    },
+    {
+      "name": "memory_4w",
+      "workers": 4,
+      "durability": "direct",
+      "fanout": "memory",
+      "http_ok": {
+        "bed": 500,
+        "rx": 200
+      },
+      "runs": {
+        "bed": 500,
+        "rx": 200
+      },
+      "ws_received": {
+        "bed": 128,
+        "rx_created": 51,
+        "rx_sourced": 51
+      },
+      "e2e_ms": {
+        "bed": {
+          "median": 1842.5408601760864,
+          "p95": 3592.894434928894
+        },
+        "rx_created": {
+          "median": 1953.8311958312988,
+          "p95": 3911.527991294861
+        },
+        "rx_sourced": {
+          "median": 2036.0808372497559,
+          "p95": 4107.7786684036255
+        }
+      },
+      "consumer_latency_ms": {
+        "BED_LOCKED->notifications": {
+          "n": 500,
+          "median": 1767.1270370483398,
+          "p95": 3554.356336593628
+        },
+        "PRESCRIPTION_CREATED->medicine-sourcing": {
+          "n": 200,
+          "median": 1771.6522216796875,
+          "p95": 3805.4407119750977
+        },
+        "PRESCRIPTION_CREATED->notifications": {
+          "n": 200,
+          "median": 1771.6522216796875,
+          "p95": 3805.4407119750977
+        },
+        "MEDICINE_SOURCED->notifications": {
+          "n": 200,
+          "median": 102.63395309448242,
+          "p95": 195.20865678787231
+        }
+      },
+      "receipts": 1100,
+      "failures": 0,
+      "notifications": 1100,
+      "sourcing_orders": 200,
+      "sourcing_reserved": 200,
+      "prescriptions": 200,
+      "holds": 500,
+      "outbox_rows": 0,
+      "outbox_undelivered": 0
+    },
+    {
+      "name": "outbox_redis_4w",
+      "workers": 4,
+      "durability": "outbox",
+      "fanout": "redis",
+      "http_ok": {
+        "bed": 500,
+        "rx": 200
+      },
+      "runs": {
+        "bed": 500,
+        "rx": 200
+      },
+      "ws_received": {
+        "bed": 500,
+        "rx_created": 200,
+        "rx_sourced": 200
+      },
+      "e2e_ms": {
+        "bed": {
+          "median": 3062.5613927841187,
+          "p95": 3587.5168442726135
+        },
+        "rx_created": {
+          "median": 3080.890893936157,
+          "p95": 3474.6249079704285
+        },
+        "rx_sourced": {
+          "median": 3392.28093624115,
+          "p95": 4260.067391395569
+        }
+      },
+      "consumer_latency_ms": {
+        "BED_LOCKED->notifications": {
+          "n": 500,
+          "median": 1069.817066192627,
+          "p95": 1562.5516414642334
+        },
+        "PRESCRIPTION_CREATED->medicine-sourcing": {
+          "n": 200,
+          "median": 1075.5598545074463,
+          "p95": 1557.2263717651367
+        },
+        "PRESCRIPTION_CREATED->notifications": {
+          "n": 200,
+          "median": 1075.5598545074463,
+          "p95": 1557.2263717651367
+        },
+        "MEDICINE_SOURCED->notifications": {
+          "n": 200,
+          "median": 44.036269187927246,
+          "p95": 438.21070194244385
+        }
+      },
+      "receipts": 1100,
+      "failures": 0,
+      "notifications": 1100,
+      "sourcing_orders": 200,
+      "sourcing_reserved": 200,
+      "prescriptions": 200,
+      "holds": 500,
+      "outbox_rows": 900,
+      "outbox_undelivered": 0
+    }
+  ],
+  "crash": [
+    {
+      "durability": "direct",
+      "rep": 1,
+      "holds_committed": 34,
+      "delivered_before_crash": 0,
+      "delivered_after_restart": 0,
+      "lost": 34,
+      "duplicate_receipts": 0,
+      "client_errors_at_crash": 283
+    },
+    {
+      "durability": "direct",
+      "rep": 2,
+      "holds_committed": 25,
+      "delivered_before_crash": 2,
+      "delivered_after_restart": 2,
+      "lost": 23,
+      "duplicate_receipts": 0,
+      "client_errors_at_crash": 287
+    },
+    {
+      "durability": "direct",
+      "rep": 3,
+      "holds_committed": 41,
+      "delivered_before_crash": 41,
+      "delivered_after_restart": 41,
+      "lost": 0,
+      "duplicate_receipts": 0,
+      "client_errors_at_crash": 279
+    },
+    {
+      "durability": "direct",
+      "rep": 4,
+      "holds_committed": 38,
+      "delivered_before_crash": 1,
+      "delivered_after_restart": 1,
+      "lost": 37,
+      "duplicate_receipts": 0,
+      "client_errors_at_crash": 280
+    },
+    {
+      "durability": "direct",
+      "rep": 5,
+      "holds_committed": 44,
+      "delivered_before_crash": 2,
+      "delivered_after_restart": 2,
+      "lost": 42,
+      "duplicate_receipts": 0,
+      "client_errors_at_crash": 277
+    },
+    {
+      "durability": "outbox",
+      "rep": 1,
+      "holds_committed": 41,
+      "delivered_before_crash": 1,
+      "delivered_after_restart": 41,
+      "lost": 0,
+      "duplicate_receipts": 0,
+      "client_errors_at_crash": 274
+    },
+    {
+      "durability": "outbox",
+      "rep": 2,
+      "holds_committed": 43,
+      "delivered_before_crash": 1,
+      "delivered_after_restart": 43,
+      "lost": 0,
+      "duplicate_receipts": 0,
+      "client_errors_at_crash": 272
+    },
+    {
+      "durability": "outbox",
+      "rep": 3,
+      "holds_committed": 34,
+      "delivered_before_crash": 0,
+      "delivered_after_restart": 34,
+      "lost": 0,
+      "duplicate_receipts": 0,
+      "client_errors_at_crash": 285
+    },
+    {
+      "durability": "outbox",
+      "rep": 4,
+      "holds_committed": 31,
+      "delivered_before_crash": 1,
+      "delivered_after_restart": 31,
+      "lost": 0,
+      "duplicate_receipts": 0,
+      "client_errors_at_crash": 284
+    },
+    {
+      "durability": "outbox",
+      "rep": 5,
+      "holds_committed": 34,
+      "delivered_before_crash": 1,
+      "delivered_after_restart": 34,
+      "lost": 0,
+      "duplicate_receipts": 0,
+      "client_errors_at_crash": 282
+    }
+  ],
+  "fault_isolation": {
+    "http_success": {
+      "lock": 10,
+      "confirm": 10,
+      "rx": 10
+    },
+    "consumer_failures_recorded": 40,
+    "sourcing_orders": 10,
+    "notifications": 0,
+    "n": 10
+  }
+}
